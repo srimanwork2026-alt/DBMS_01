@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>GATE MASTERY | DBMS Lecture 01</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#101827;
+ --bg2:#17253a;
+ --gold:#d9b574;
+ --gold2:#f0d9a8;
+ --paper:#fffaf1;
+ --ink:#292e38;
+ --muted:#827c71;
+ --line:#e8dfce;
+ --blue:#263f61;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:#fff;
+ font-family:'DM Sans',sans-serif;overflow-x:hidden
+}
+button,input{font:inherit}
+button{cursor:pointer}
+
+.topbar{
+ height:76px;padding:0 5%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;background:#0b1220;
+ border-bottom:1px solid #344258;
+ position:sticky;top:0;z-index:30
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+ width:40px;height:40px;border:1px solid var(--gold);
+ display:grid;place-items:center;color:var(--gold);
+ font-size:22px;border-radius:12px;
+ transform:rotate(-5deg)
+}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:2px}
+.brand-name small{
+ display:block;font-size:9px;color:#aab6c7;
+ letter-spacing:3px;margin-top:3px
+}
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn{
+ border:1px solid #52637a;background:#1b2a40;
+ color:#fff;border-radius:9px;padding:10px 14px;
+ transition:.25s
+}
+.btn:hover{background:#344b69;transform:translateY(-2px)}
+.btn.gold{
+ background:var(--gold);border-color:var(--gold);
+ color:#172236;font-weight:800
+}
+.btn.icon{width:40px;height:40px;padding:0;font-size:17px}
+.progress-area{height:3px;background:#293950}
+.progress-bar{
+ height:3px;background:var(--gold);
+ width:0;transition:width .4s
+}
+.hero-strip{
+ max-width:1150px;margin:23px auto 0;padding:0 20px;
+ display:flex;justify-content:space-between;align-items:center;
+ color:#aab7c8;font-size:12px;
+ letter-spacing:1px;text-transform:uppercase
+}
+.hero-strip strong{color:var(--gold);font-weight:700}
+
+.reading-toolbar{
+ position:sticky;top:76px;z-index:20;
+ display:flex;justify-content:center;align-items:center;
+ gap:7px;padding:12px;background:#121e30ef;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #2c3b50;flex-wrap:wrap
+}
+.reading-toolbar .btn{padding:8px 12px;font-size:13px}
+.page-count{font-size:13px;color:#c4ccda}
+.page-count input{
+ width:46px;background:#0b1525;color:white;
+ border:1px solid #53647b;padding:7px;
+ border-radius:6px;text-align:center
+}
+
+.book-stage{padding:20px 20px 45px;perspective:2400px}
+.book{
+ width:min(1180px,100%);margin:auto;
+ display:grid;grid-template-columns:1fr 1fr;
+ position:relative;filter:drop-shadow(0 25px 40px #0008);
+ transform-style:preserve-3d
+}
+.book:after{
+ content:"";position:absolute;left:50%;top:0;bottom:0;
+ width:18px;transform:translateX(-50%);
+ z-index:5;pointer-events:none;
+ background:linear-gradient(90deg,#0005,#fff3 40%,#0004 70%,#fff2)
+}
+.page{
+ min-width:0;min-height:735px;height:min(78vh,850px);
+ position:relative;padding:60px clamp(28px,5vw,65px) 72px;
+ background:var(--paper);color:var(--ink);
+ font-family:'Playfair Display',Georgia,serif;
+ font-size:17px;line-height:1.85;overflow-y:auto;
+ scrollbar-width:thin;scrollbar-color:#d5c6aa transparent
+}
+.page.left{border-radius:12px 0 0 12px;border-right:1px solid #ddd1bc}
+.page.right{border-radius:0 12px 12px 0}
+
+.page h1{
+ font-size:clamp(28px,3vw,39px);
+ line-height:1.2;color:#1e3552;margin-top:0
+}
+.page h2{
+ font-size:26px;color:#1e3552;
+ border-bottom:1px solid #d8bd8b;padding-bottom:12px
+}
+.page h3{font-size:20px;color:#31516f;margin-top:26px}
+.page p{margin:14px 0}
+.page li{margin:9px 0}
+
+.page-number{
+ position:absolute;bottom:23px;left:0;width:100%;
+ text-align:center;font:12px 'DM Sans',sans-serif;
+ color:#a39a89;letter-spacing:2px
+}
+.page-number:before{content:"—  "}
+.page-number:after{content:"  —"}
+
+.cover{
+ min-height:590px;height:100%;
+ border:1px solid #cba96b;outline:5px solid #263d5a;
+ outline-offset:-12px;
+ background:radial-gradient(ellipse at 50% 42%,#385477 0%,transparent 62%),
+ linear-gradient(145deg,#111e32,#243e5d 60%,#132238);
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;padding:35px;
+ color:white;position:relative;overflow:hidden
+}
+.cover:before,.cover:after{
+ content:"";position:absolute;width:280px;height:280px;
+ border:1px solid #d9b57435;border-radius:50%
+}
+.cover:before{top:-140px;left:-140px}
+.cover:after{bottom:-140px;right:-140px}
+.cover-emblem{
+ width:82px;height:82px;border:1px solid var(--gold);
+ border-radius:50%;display:grid;place-items:center;
+ color:var(--gold);font-size:35px;margin-bottom:30px;
+ box-shadow:0 0 30px #d9b57424
+}
+.cover-kicker{
+ font:11px 'DM Sans',sans-serif;
+ letter-spacing:5px;color:var(--gold2)
+}
+.cover h1{
+ font-size:clamp(35px,5vw,57px);
+ letter-spacing:5px;color:#f2d7a0;margin:23px 0
+}
+.cover h2{border:0;color:#fff;font-size:24px;letter-spacing:2px}
+.cover p{
+ font:14px 'DM Sans',sans-serif;
+ color:#d5ddeb;max-width:380px
+}
+.cover-bottom{
+ position:absolute;bottom:42px;
+ font:10px 'DM Sans',sans-serif;
+ letter-spacing:3px;color:#d9bd86
+}
+
+.section-label{
+ display:inline-flex;align-items:center;gap:8px;
+ font:700 10px 'DM Sans',sans-serif;
+ letter-spacing:2px;color:#9a7136;
+ text-transform:uppercase;margin-bottom:16px
+}
+.section-label:before{
+ content:"";width:22px;height:1px;background:#b18b50
+}
+.callout{
+ background:#f2eee5;border-left:4px solid #c7a05b;
+ padding:16px 19px;margin:21px 0;border-radius:0 8px 8px 0
+}
+.formula{
+ background:linear-gradient(135deg,#edf1f5,#e4eaf0);
+ color:#203b5c;border:1px solid #dce3e9;
+ border-radius:9px;padding:18px;text-align:center;
+ font-size:22px;font-weight:700;margin:20px 0;
+ box-shadow:0 5px 15px #1a30400b
+}
+.example{
+ border:1px solid #ded4c3;border-radius:10px;
+ padding:19px;margin:20px 0;background:#fffdf8
+}
+.example-title{
+ font:800 11px 'DM Sans',sans-serif;
+ color:#a77b38;letter-spacing:2px;text-transform:uppercase
+}
+.diagram{
+ background:#f3f0e9;border-radius:10px;
+ padding:18px;margin:20px 0;text-align:center;
+ border:1px solid #e6dfd1
+}
+table{
+ border-collapse:collapse;width:100%;margin:18px 0;
+ font:14px 'DM Sans',sans-serif
+}
+th,td{border:1px solid #ded6c8;padding:11px;text-align:center}
+th{background:#e9e5dc;color:#263d5a}
+
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{
+ counter-increment:s;padding:10px 8px 10px 45px;
+ position:relative
+}
+.steps li:before{
+ content:counter(s);position:absolute;left:0;top:8px;
+ width:28px;height:28px;border-radius:9px;
+ background:#243e5d;color:#fff;
+ display:grid;place-items:center;
+ font:700 13px 'DM Sans',sans-serif
+}
+
+.question{
+ background:#fffdf8;border:1px solid #e1d8c9;
+ border-radius:11px;padding:19px;margin:19px 0;
+ break-inside:avoid
+}
+.question-title{
+ font:700 15px 'DM Sans',sans-serif;line-height:1.6
+}
+.question button{
+ display:block;width:100%;text-align:left;
+ margin:9px 0;padding:11px 14px;
+ background:#edf0f3;color:#2c4058;
+ border:1px solid #d9e0e5;border-radius:7px;
+ font:14px 'DM Sans',sans-serif;transition:.2s
+}
+.question button:hover:not(:disabled){background:#dce6ef}
+.question button:disabled{cursor:default;opacity:.95}
+.question button.correct-choice{
+ background:#cce6cf!important;
+ border-color:#72a67b!important;color:#20472b!important
+}
+.question button.wrong-choice{
+ background:#f1d4d0!important;
+ border-color:#d69b91!important;color:#6a2922!important
+}
+.answer{
+ display:none;margin-top:12px;padding:13px;
+ border-radius:8px;background:#e7f1e7;color:#2e5036;
+ font:14px 'DM Sans',sans-serif
+}
+.answer.show{display:block}
+
+.toc{
+ position:fixed;z-index:50;top:0;left:-360px;
+ width:330px;height:100vh;background:#101c2e;
+ padding:25px;overflow-y:auto;transition:left .35s;
+ box-shadow:15px 0 45px #0007
+}
+.toc.open{left:0}
+.toc h2{font-family:'Playfair Display',serif;color:var(--gold)}
+.toc p{font-size:12px;color:#9eacbf}
+.toc button{
+ display:block;width:100%;text-align:left;margin:7px 0;
+ padding:11px 12px;background:#1a2b42;
+ border:1px solid #354961;color:#f3f6fb;
+ font:600 13px 'DM Sans',sans-serif;
+ border-radius:7px;line-height:1.45
+}
+.toc button:hover{background:#29415f;border-color:#8296ad;color:#fff}
+.toc button.selected{
+ background:#3a3428;border-color:var(--gold);color:#f3d79f
+}
+.overlay{
+ display:none;position:fixed;inset:0;z-index:49;background:#0009
+}
+.overlay.show{display:block}
+
+.bottom-info{
+ max-width:1150px;margin:0 auto 30px;padding:0 20px;
+ display:flex;justify-content:space-between;gap:10px;
+ color:#9eacbf;font:12px 'DM Sans',sans-serif;flex-wrap:wrap
+}
+.toast{
+ position:fixed;bottom:25px;left:50%;
+ transform:translate(-50%,20px);
+ background:#263d5a;color:white;padding:12px 20px;
+ border:1px solid #d9b574;border-radius:30px;
+ opacity:0;pointer-events:none;transition:.3s;
+ z-index:100;font:13px 'DM Sans',sans-serif
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.reader-dark .page{background:#202b39;color:#e9edf1}
+.reader-dark .page h1,.reader-dark .page h2,
+.reader-dark .page h3{color:#d6dfec}
+.reader-dark .formula,.reader-dark .callout,
+.reader-dark .diagram,.reader-dark .example,
+.reader-dark .question{
+ background:#2b394a;color:#edf1f6;border-color:#48566a
+}
+.reader-dark th{background:#34465b;color:white}
+.reader-dark td{border-color:#526174}
+.reader-dark .question button{
+ background:#3a4b60;color:white;border-color:#52647b
+}
+.reader-dark .answer{background:#294637;color:#e4f4e7}
+.reader-dark .question button.correct-choice{
+ background:#315a3d!important;color:white!important
+}
+.reader-dark .question button.wrong-choice{
+ background:#673b3b!important;color:white!important
+}
+
+.turn-next{animation:flipNext .7s ease}
+.turn-prev{animation:flipPrev .7s ease}
+@keyframes flipNext{
+ 0%{transform:rotateY(0);filter:brightness(1)}
+ 40%{transform:rotateY(-13deg);filter:brightness(.8)}
+ 100%{transform:rotateY(0);filter:brightness(1)}
+}
+@keyframes flipPrev{
+ 0%{transform:rotateY(0);filter:brightness(1)}
+ 40%{transform:rotateY(13deg);filter:brightness(.8)}
+ 100%{transform:rotateY(0);filter:brightness(1)}
+}
+
+@media(max-width:760px){
+ .topbar{height:65px;padding:0 13px}
+ .brand-name{font-size:14px}
+ .top-actions .desktop-only{display:none}
+ .reading-toolbar{top:65px;padding:9px 5px;gap:5px}
+ .reading-toolbar .btn{padding:8px 10px;font-size:12px}
+ .book{display:block;min-height:75vh}
+ .book:after{display:none}
+ .page{
+  display:none;min-height:75vh;height:auto;
+  padding:35px 25px 65px;border-radius:10px!important;
+  font-size:17px
+ }
+ .page.active{display:block}
+ .page h1{font-size:30px}
+ .page h2{font-size:24px}
+ .cover{min-height:67vh}
+ .hero-strip{margin-top:15px;font-size:10px}
+ .book-stage{padding:10px 9px 25px}
+ .bottom-info{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important
+ }
+}
+@media print{
+ body{background:white;color:black}
+ .topbar,.reading-toolbar,.hero-strip,.bottom-info,
+ .toc,.overlay,.toast{display:none!important}
+ .book{display:block;width:100%;filter:none}
+ .page{
+  display:block!important;height:auto;min-height:0;
+  overflow:visible;page-break-after:always;
+  border:0;border-radius:0;padding:30px
+ }
+ .page-number{position:static;margin-top:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="brand">
+  <div class="brand-icon">✦</div>
+  <div class="brand-name">
+   GATE MASTERY
+   <small>THE DIGITAL LEARNING LIBRARY</small>
+  </div>
+ </div>
+ <div class="top-actions">
+  <button class="btn desktop-only" onclick="showBookmarks()">☆ Saved pages</button>
+  <button class="btn" onclick="toggleTOC()">☰ Contents</button>
+ </div>
+</header>
+
+<div class="progress-area">
+ <div class="progress-bar" id="progress"></div>
+</div>
+
+<div class="hero-strip">
+ <span><strong>Computer Science</strong> / Database Management Systems</span>
+ <span>Volume 01 · Lecture 01</span>
+</div>
+
+<nav class="reading-toolbar">
+ <button class="btn icon" title="Decrease font" onclick="changeFont(-1)">A−</button>
+ <button class="btn icon" title="Increase font" onclick="changeFont(1)">A+</button>
+ <button class="btn icon" title="Toggle reading mode" onclick="toggleTheme()">◐</button>
+ <button class="btn icon" title="Bookmark this page" onclick="bookmark()">☆</button>
+ <button class="btn" onclick="previous()">← Previous</button>
+ <span class="page-count">
+  <input id="pageInput" type="number" min="1" value="1">
+  / <span id="total"></span>
+ </span>
+ <button class="btn gold" onclick="go()">Go</button>
+ <button class="btn gold" onclick="next()">Next →</button>
+</nav>
+
+<main class="book-stage">
+ <div class="book" id="book"></div>
+</main>
+
+<div class="bottom-info">
+ <span>Use ← → arrow keys to turn pages</span>
+ <span>Swipe left or right on mobile</span>
+ <span id="savedStatus">Your reading progress is saved automatically</span>
+</div>
+
+<aside class="toc" id="toc">
+ <h2>Book Contents</h2>
+ <p>Choose a section to jump directly to that page.</p>
+ <div id="tocList"></div>
+ <button class="btn" onclick="toggleTOC()" style="margin-top:20px">Close contents ×</button>
+</aside>
+
+<div class="overlay" id="overlay" onclick="toggleTOC()"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ====================================================
+// DBMS LECTURE 01 - CONTENT
+// ====================================================
+
+const pages = [
+
+{
+ cover:true,
+ title:"DBMS",
+ subtitle:"LECTURE 01",
+ description:"Introduction to DBMS & Relational Model",
+ tag:"GATE CS / IT"
+},
+
+{
+ title:"Lesson Roadmap",
+ body:`
+ <div class="section-label">Lecture 01 · Overview</div>
+ <h1>Welcome to DBMS</h1>
+ <p>This lesson introduces the fundamental concepts of Database Management Systems and the Relational Model.</p>
+ <h2>What You Will Learn</h2>
+ <ol class="steps">
+ <li>DBMS syllabus and expected weightage</li>
+ <li>Database and DBMS fundamentals</li>
+ <li>Flat File System vs DBMS</li>
+ <li>Data independence and metadata</li>
+ <li>Access cost and indexing</li>
+ <li>Concurrency control and granularity</li>
+ <li>Security and database views</li>
+ <li>Relational Model and E. F. Codd</li>
+ <li>Relation schema and instance</li>
+ <li>Degree, cardinality, attributes and tuples</li>
+ <li>GATE-level self-check questions</li>
+ </ol>
+ <div class="callout"><b>Learning objective:</b> Understand DBMS fundamentals and solve conceptual GATE CS questions.</div>`
+},
+
+{
+ title:"DBMS Syllabus & Weightage",
+ body:`
+ <div class="section-label">01 · GATE CS / IT</div>
+ <h1>DBMS Syllabus Overview</h1>
+ <p>Database Management Systems is an important subject in GATE Computer Science.</p>
+ <div class="formula">Expected Weightage: ~8–10 Marks</div>
+ <h2>Core Units</h2>
+ <ol>
+ <li><b>Relational Model & Normal Forms</b><p>Relations, keys, functional dependencies and normalization.</p></li>
+ <li><b>Queries</b><p>Relational Algebra, SQL and Relational Calculus.</p></li>
+ <li><b>E-R Model</b><p>Entities, attributes, relationships and ER diagrams.</p></li>
+ <li><b>Indexing</b><p>Index structures and access methods.</p></li>
+ <li><b>Transactions & Concurrency</b><p>Transaction processing, serializability and concurrency control.</p></li>
+ </ol>
+ <div class="callout">Preparation tip: Focus on concepts, numerical problems and SQL practice.</div>`
+},
+
+{
+ title:"Database & DBMS Basics",
+ body:`
+ <div class="section-label">02 · Fundamentals</div>
+ <h1>What is a Database?</h1>
+ <p>A database is an organized collection of related data that can be accessed, managed and updated.</p>
+ <div class="example">
+ <div class="example-title">Example · Student Database</div>
+ <table>
+ <tr><th>SID</th><th>Name</th><th>Age</th></tr>
+ <tr><td>101</td><td>Ravi</td><td>21</td></tr>
+ <tr><td>102</td><td>Priya</td><td>22</td></tr>
+ <tr><td>103</td><td>Arun</td><td>20</td></tr>
+ </table>
+ </div>
+ <h2>What is DBMS?</h2>
+ <p>DBMS stands for Database Management System.</p>
+ <p>It is software that acts as an interface between users or applications and the database stored on secondary storage.</p>
+ <h3>Main Functions</h3>
+ <ul>
+ <li>Store and retrieve data.</li>
+ <li>Insert, update and delete records.</li>
+ <li>Control data access.</li>
+ <li>Manage concurrent transactions.</li>
+ <li>Maintain data consistency.</li>
+ </ul>
+ <div class="callout"><b>Remember:</b> Database = Collection of related data. DBMS = Software used to manage that data.</div>`
+},
+
+{
+ title:"Flat File System vs DBMS",
+ body:`
+ <div class="section-label">03 · Comparison</div>
+ <h1>Flat File System vs DBMS</h1>
+ <p>A Flat File System stores data in ordinary files, whereas a DBMS provides structured data management.</p>
+ <table>
+ <tr><th>Dimension</th><th>Flat File System</th><th>DBMS</th></tr>
+ <tr><td>Organization</td><td>Files</td><td>Structured relations</td></tr>
+ <tr><td>Access</td><td>Application logic</td><td>SQL queries</td></tr>
+ <tr><td>Scale</td><td>Simple workloads</td><td>Large databases</td></tr>
+ <tr><td>Security</td><td>Limited file-level control</td><td>Access control</td></tr>
+ <tr><td>Concurrency</td><td>Limited coordination</td><td>Concurrency control</td></tr>
+ <tr><td>Indexing</td><td>Application-managed</td><td>Built-in index support</td></tr>
+ <tr><td>Redundancy</td><td>Can be high</td><td>Can be controlled</td></tr>
+ </table>
+ <div class="callout"><b>GATE point:</b> DBMS provides systematic data management, indexing, concurrency control and security mechanisms.</div>
+ <p>Note: Flat files are not inherently limited to KB or MB sizes. Their suitability depends on the application and implementation.</p>`
+},
+
+{
+ title:"Data Independence & Metadata",
+ body:`
+ <div class="section-label">04 · Important concepts</div>
+ <h1>Data Independence</h1>
+ <p>Data independence means the ability to change the schema at one level of a database system without requiring changes at the next higher level.</p>
+ <h2>Conceptual Information</h2>
+ <p>Describes what data is stored and the relationships among the data.</p>
+ <h2>Physical Information</h2>
+ <p>Describes how the data is actually stored, including storage structures and file organization.</p>
+ <div class="formula">Conceptual = What is stored?</div>
+ <div class="formula">Physical = How is it stored?</div>
+ <h2>Metadata</h2>
+ <p>Metadata means data about data.</p>
+ <p>It describes database structures, such as table definitions, columns, data types, constraints and storage-related information.</p>
+ <div class="callout"><b>GATE point:</b> Users generally interact with logical database structures without needing to know low-level storage details.</div>`
+},
+
+{
+ title:"Access Cost & Indexing",
+ body:`
+ <div class="section-label">05 · Storage concepts</div>
+ <h1>Access Cost</h1>
+ <p>Access cost can be measured by the number of disk blocks transferred from secondary storage to main memory.</p>
+ <h2>Worst-case Full Scan</h2>
+ <p>If a file contains N blocks, scanning the entire file may require transferring all N blocks.</p>
+ <div class="formula">Full Scan Cost = N Block Transfers</div>
+ <h2>Indexing</h2>
+ <p>An index is an auxiliary data structure that helps locate records without scanning the entire data file.</p>
+ <div class="example">
+ <div class="example-title">Simple Example</div>
+ <p>Suppose a student table contains 10,000 records.</p>
+ <p>Without an index, a search may require examining many records.</p>
+ <p>With a suitable index, the DBMS can locate the required record more efficiently.</p>
+ </div>
+ <h3>Why not OS-level indexing?</h3>
+ <p>The operating system manages files and storage blocks. It generally does not understand database-level entities, attributes and record semantics.</p>
+ <div class="callout">An index can reduce I/O cost, but its effectiveness depends on the index structure, query and data distribution.</div>`
+},
+
+{
+ title:"Concurrency Control",
+ body:`
+ <div class="section-label">06 · Multi-user database</div>
+ <h1>Concurrency Control</h1>
+ <p>Concurrency means multiple users or transactions accessing a database at the same time.</p>
+ <h2>Degree of 
