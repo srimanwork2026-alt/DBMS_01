@@ -3,584 +3,3013 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>GATE MASTERY | DBMS Lecture 01</title>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<title>DBMS Lecture 01 | GATE CS/IT Notes</title>
 
 <style>
-:root{
- --bg:#101827;
- --bg2:#17253a;
- --gold:#d9b574;
- --gold2:#f0d9a8;
- --paper:#fffaf1;
- --ink:#292e38;
- --muted:#827c71;
- --line:#e8dfce;
- --blue:#263f61;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:#fff;
- font-family:'DM Sans',sans-serif;overflow-x:hidden
-}
-button,input{font:inherit}
-button{cursor:pointer}
-
-.topbar{
- height:76px;padding:0 5%;
- display:flex;align-items:center;justify-content:space-between;
- gap:15px;background:#0b1220;
- border-bottom:1px solid #344258;
- position:sticky;top:0;z-index:30
-}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-icon{
- width:40px;height:40px;border:1px solid var(--gold);
- display:grid;place-items:center;color:var(--gold);
- font-size:22px;border-radius:12px;
- transform:rotate(-5deg)
-}
-.brand-name{font-size:17px;font-weight:800;letter-spacing:2px}
-.brand-name small{
- display:block;font-size:9px;color:#aab6c7;
- letter-spacing:3px;margin-top:3px
-}
-.top-actions{display:flex;gap:8px;align-items:center}
-.btn{
- border:1px solid #52637a;background:#1b2a40;
- color:#fff;border-radius:9px;padding:10px 14px;
- transition:.25s
-}
-.btn:hover{background:#344b69;transform:translateY(-2px)}
-.btn.gold{
- background:var(--gold);border-color:var(--gold);
- color:#172236;font-weight:800
-}
-.btn.icon{width:40px;height:40px;padding:0;font-size:17px}
-.progress-area{height:3px;background:#293950}
-.progress-bar{
- height:3px;background:var(--gold);
- width:0;transition:width .4s
-}
-.hero-strip{
- max-width:1150px;margin:23px auto 0;padding:0 20px;
- display:flex;justify-content:space-between;align-items:center;
- color:#aab7c8;font-size:12px;
- letter-spacing:1px;text-transform:uppercase
-}
-.hero-strip strong{color:var(--gold);font-weight:700}
-
-.reading-toolbar{
- position:sticky;top:76px;z-index:20;
- display:flex;justify-content:center;align-items:center;
- gap:7px;padding:12px;background:#121e30ef;
- backdrop-filter:blur(15px);
- border-bottom:1px solid #2c3b50;flex-wrap:wrap
-}
-.reading-toolbar .btn{padding:8px 12px;font-size:13px}
-.page-count{font-size:13px;color:#c4ccda}
-.page-count input{
- width:46px;background:#0b1525;color:white;
- border:1px solid #53647b;padding:7px;
- border-radius:6px;text-align:center
+:root {
+    --bg:#f3f5f9;
+    --surface:#ffffff;
+    --text:#202938;
+    --muted:#687386;
+    --border:#e1e6ee;
+    --primary:#3157d5;
+    --primary-light:#eaf0ff;
+    --success:#16845b;
+    --warning:#b7791f;
+    --code-bg:#172033;
+    --shadow:0 8px 30px rgba(20,35,65,.07);
 }
 
-.book-stage{padding:20px 20px 45px;perspective:2400px}
-.book{
- width:min(1180px,100%);margin:auto;
- display:grid;grid-template-columns:1fr 1fr;
- position:relative;filter:drop-shadow(0 25px 40px #0008);
- transform-style:preserve-3d
-}
-.book:after{
- content:"";position:absolute;left:50%;top:0;bottom:0;
- width:18px;transform:translateX(-50%);
- z-index:5;pointer-events:none;
- background:linear-gradient(90deg,#0005,#fff3 40%,#0004 70%,#fff2)
-}
-.page{
- min-width:0;min-height:735px;height:min(78vh,850px);
- position:relative;padding:60px clamp(28px,5vw,65px) 72px;
- background:var(--paper);color:var(--ink);
- font-family:'Playfair Display',Georgia,serif;
- font-size:17px;line-height:1.85;overflow-y:auto;
- scrollbar-width:thin;scrollbar-color:#d5c6aa transparent
-}
-.page.left{border-radius:12px 0 0 12px;border-right:1px solid #ddd1bc}
-.page.right{border-radius:0 12px 12px 0}
-
-.page h1{
- font-size:clamp(28px,3vw,39px);
- line-height:1.2;color:#1e3552;margin-top:0
-}
-.page h2{
- font-size:26px;color:#1e3552;
- border-bottom:1px solid #d8bd8b;padding-bottom:12px
-}
-.page h3{font-size:20px;color:#31516f;margin-top:26px}
-.page p{margin:14px 0}
-.page li{margin:9px 0}
-
-.page-number{
- position:absolute;bottom:23px;left:0;width:100%;
- text-align:center;font:12px 'DM Sans',sans-serif;
- color:#a39a89;letter-spacing:2px
-}
-.page-number:before{content:"—  "}
-.page-number:after{content:"  —"}
-
-.cover{
- min-height:590px;height:100%;
- border:1px solid #cba96b;outline:5px solid #263d5a;
- outline-offset:-12px;
- background:radial-gradient(ellipse at 50% 42%,#385477 0%,transparent 62%),
- linear-gradient(145deg,#111e32,#243e5d 60%,#132238);
- display:flex;flex-direction:column;align-items:center;
- justify-content:center;text-align:center;padding:35px;
- color:white;position:relative;overflow:hidden
-}
-.cover:before,.cover:after{
- content:"";position:absolute;width:280px;height:280px;
- border:1px solid #d9b57435;border-radius:50%
-}
-.cover:before{top:-140px;left:-140px}
-.cover:after{bottom:-140px;right:-140px}
-.cover-emblem{
- width:82px;height:82px;border:1px solid var(--gold);
- border-radius:50%;display:grid;place-items:center;
- color:var(--gold);font-size:35px;margin-bottom:30px;
- box-shadow:0 0 30px #d9b57424
-}
-.cover-kicker{
- font:11px 'DM Sans',sans-serif;
- letter-spacing:5px;color:var(--gold2)
-}
-.cover h1{
- font-size:clamp(35px,5vw,57px);
- letter-spacing:5px;color:#f2d7a0;margin:23px 0
-}
-.cover h2{border:0;color:#fff;font-size:24px;letter-spacing:2px}
-.cover p{
- font:14px 'DM Sans',sans-serif;
- color:#d5ddeb;max-width:380px
-}
-.cover-bottom{
- position:absolute;bottom:42px;
- font:10px 'DM Sans',sans-serif;
- letter-spacing:3px;color:#d9bd86
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
-.section-label{
- display:inline-flex;align-items:center;gap:8px;
- font:700 10px 'DM Sans',sans-serif;
- letter-spacing:2px;color:#9a7136;
- text-transform:uppercase;margin-bottom:16px
-}
-.section-label:before{
- content:"";width:22px;height:1px;background:#b18b50
-}
-.callout{
- background:#f2eee5;border-left:4px solid #c7a05b;
- padding:16px 19px;margin:21px 0;border-radius:0 8px 8px 0
-}
-.formula{
- background:linear-gradient(135deg,#edf1f5,#e4eaf0);
- color:#203b5c;border:1px solid #dce3e9;
- border-radius:9px;padding:18px;text-align:center;
- font-size:22px;font-weight:700;margin:20px 0;
- box-shadow:0 5px 15px #1a30400b
-}
-.example{
- border:1px solid #ded4c3;border-radius:10px;
- padding:19px;margin:20px 0;background:#fffdf8
-}
-.example-title{
- font:800 11px 'DM Sans',sans-serif;
- color:#a77b38;letter-spacing:2px;text-transform:uppercase
-}
-.diagram{
- background:#f3f0e9;border-radius:10px;
- padding:18px;margin:20px 0;text-align:center;
- border:1px solid #e6dfd1
-}
-table{
- border-collapse:collapse;width:100%;margin:18px 0;
- font:14px 'DM Sans',sans-serif
-}
-th,td{border:1px solid #ded6c8;padding:11px;text-align:center}
-th{background:#e9e5dc;color:#263d5a}
-
-.steps{counter-reset:s;list-style:none;padding:0}
-.steps li{
- counter-increment:s;padding:10px 8px 10px 45px;
- position:relative
-}
-.steps li:before{
- content:counter(s);position:absolute;left:0;top:8px;
- width:28px;height:28px;border-radius:9px;
- background:#243e5d;color:#fff;
- display:grid;place-items:center;
- font:700 13px 'DM Sans',sans-serif
+body {
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
 }
 
-.question{
- background:#fffdf8;border:1px solid #e1d8c9;
- border-radius:11px;padding:19px;margin:19px 0;
- break-inside:avoid
-}
-.question-title{
- font:700 15px 'DM Sans',sans-serif;line-height:1.6
-}
-.question button{
- display:block;width:100%;text-align:left;
- margin:9px 0;padding:11px 14px;
- background:#edf0f3;color:#2c4058;
- border:1px solid #d9e0e5;border-radius:7px;
- font:14px 'DM Sans',sans-serif;transition:.2s
-}
-.question button:hover:not(:disabled){background:#dce6ef}
-.question button:disabled{cursor:default;opacity:.95}
-.question button.correct-choice{
- background:#cce6cf!important;
- border-color:#72a67b!important;color:#20472b!important
-}
-.question button.wrong-choice{
- background:#f1d4d0!important;
- border-color:#d69b91!important;color:#6a2922!important
-}
-.answer{
- display:none;margin-top:12px;padding:13px;
- border-radius:8px;background:#e7f1e7;color:#2e5036;
- font:14px 'DM Sans',sans-serif
-}
-.answer.show{display:block}
-
-.toc{
- position:fixed;z-index:50;top:0;left:-360px;
- width:330px;height:100vh;background:#101c2e;
- padding:25px;overflow-y:auto;transition:left .35s;
- box-shadow:15px 0 45px #0007
-}
-.toc.open{left:0}
-.toc h2{font-family:'Playfair Display',serif;color:var(--gold)}
-.toc p{font-size:12px;color:#9eacbf}
-.toc button{
- display:block;width:100%;text-align:left;margin:7px 0;
- padding:11px 12px;background:#1a2b42;
- border:1px solid #354961;color:#f3f6fb;
- font:600 13px 'DM Sans',sans-serif;
- border-radius:7px;line-height:1.45
-}
-.toc button:hover{background:#29415f;border-color:#8296ad;color:#fff}
-.toc button.selected{
- background:#3a3428;border-color:var(--gold);color:#f3d79f
-}
-.overlay{
- display:none;position:fixed;inset:0;z-index:49;background:#0009
-}
-.overlay.show{display:block}
-
-.bottom-info{
- max-width:1150px;margin:0 auto 30px;padding:0 20px;
- display:flex;justify-content:space-between;gap:10px;
- color:#9eacbf;font:12px 'DM Sans',sans-serif;flex-wrap:wrap
-}
-.toast{
- position:fixed;bottom:25px;left:50%;
- transform:translate(-50%,20px);
- background:#263d5a;color:white;padding:12px 20px;
- border:1px solid #d9b574;border-radius:30px;
- opacity:0;pointer-events:none;transition:.3s;
- z-index:100;font:13px 'DM Sans',sans-serif
-}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-.reader-dark .page{background:#202b39;color:#e9edf1}
-.reader-dark .page h1,.reader-dark .page h2,
-.reader-dark .page h3{color:#d6dfec}
-.reader-dark .formula,.reader-dark .callout,
-.reader-dark .diagram,.reader-dark .example,
-.reader-dark .question{
- background:#2b394a;color:#edf1f6;border-color:#48566a
-}
-.reader-dark th{background:#34465b;color:white}
-.reader-dark td{border-color:#526174}
-.reader-dark .question button{
- background:#3a4b60;color:white;border-color:#52647b
-}
-.reader-dark .answer{background:#294637;color:#e4f4e7}
-.reader-dark .question button.correct-choice{
- background:#315a3d!important;color:white!important
-}
-.reader-dark .question button.wrong-choice{
- background:#673b3b!important;color:white!important
+button {
+    font:inherit;
+    cursor:pointer;
 }
 
-.turn-next{animation:flipNext .7s ease}
-.turn-prev{animation:flipPrev .7s ease}
-@keyframes flipNext{
- 0%{transform:rotateY(0);filter:brightness(1)}
- 40%{transform:rotateY(-13deg);filter:brightness(.8)}
- 100%{transform:rotateY(0);filter:brightness(1)}
-}
-@keyframes flipPrev{
- 0%{transform:rotateY(0);filter:brightness(1)}
- 40%{transform:rotateY(13deg);filter:brightness(.8)}
- 100%{transform:rotateY(0);filter:brightness(1)}
+.header {
+    background:#17233d;
+    color:white;
+    padding:16px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
 }
 
-@media(max-width:760px){
- .topbar{height:65px;padding:0 13px}
- .brand-name{font-size:14px}
- .top-actions .desktop-only{display:none}
- .reading-toolbar{top:65px;padding:9px 5px;gap:5px}
- .reading-toolbar .btn{padding:8px 10px;font-size:12px}
- .book{display:block;min-height:75vh}
- .book:after{display:none}
- .page{
-  display:none;min-height:75vh;height:auto;
-  padding:35px 25px 65px;border-radius:10px!important;
-  font-size:17px
- }
- .page.active{display:block}
- .page h1{font-size:30px}
- .page h2{font-size:24px}
- .cover{min-height:67vh}
- .hero-strip{margin-top:15px;font-size:10px}
- .book-stage{padding:10px 9px 25px}
- .bottom-info{font-size:11px}
+.brand {
+    font-size:19px;
+    font-weight:800;
 }
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
-  animation-duration:.01ms!important;
-  transition-duration:.01ms!important
- }
+
+.brand span {
+    color:#91adff;
 }
-@media print{
- body{background:white;color:black}
- .topbar,.reading-toolbar,.hero-strip,.bottom-info,
- .toc,.overlay,.toast{display:none!important}
- .book{display:block;width:100%;filter:none}
- .page{
-  display:block!important;height:auto;min-height:0;
-  overflow:visible;page-break-after:always;
-  border:0;border-radius:0;padding:30px
- }
- .page-number{position:static;margin-top:25px}
+
+.header-subtitle {
+    font-size:12px;
+    color:#b8c4dc;
+}
+
+.header-actions {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.header button {
+    border:1px solid #45516b;
+    background:#253451;
+    color:white;
+    padding:8px 12px;
+    border-radius:8px;
+    font-size:12px;
+}
+
+.header button:hover {
+    background:#344666;
+}
+
+.progress-container {
+    height:5px;
+    background:#dce2ed;
+}
+
+.progress-bar {
+    height:100%;
+    width:0%;
+    background:var(--primary);
+    transition:width .3s;
+}
+
+.layout {
+    max-width:1450px;
+    margin:auto;
+    padding:24px;
+    display:grid;
+    grid-template-columns:270px minmax(0,1fr);
+    gap:24px;
+}
+
+.sidebar {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+    height:fit-content;
+    position:sticky;
+    top:20px;
+    box-shadow:var(--shadow);
+}
+
+.sidebar h3 {
+    font-size:14px;
+    margin-bottom:14px;
+}
+
+.sidebar-label {
+    color:var(--muted);
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin:18px 0 8px;
+}
+
+.toc {
+    list-style:none;
+}
+
+.toc li {
+    margin:4px 0;
+}
+
+.toc button {
+    width:100%;
+    text-align:left;
+    padding:9px 10px;
+    background:transparent;
+    border:none;
+    border-radius:7px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.toc button:hover,
+.toc button.active {
+    background:var(--primary-light);
+    color:var(--primary);
+    font-weight:700;
+}
+
+.sidebar-info {
+    margin-top:22px;
+    padding:12px;
+    background:#f5f7fb;
+    border-radius:9px;
+    font-size:12px;
+    color:var(--muted);
+}
+
+.reader {
+    min-width:0;
+}
+
+.reader-toolbar {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px 16px;
+    margin-bottom:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.toolbar-group {
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.toolbar-button {
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:7px 11px;
+    border-radius:7px;
+    font-size:12px;
+}
+
+.toolbar-button:hover {
+    border-color:var(--primary);
+    color:var(--primary);
+}
+
+.page-indicator {
+    font-size:12px;
+    color:var(--muted);
+    font-weight:600;
+}
+
+.page {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:42px;
+    min-height:700px;
+    box-shadow:var(--shadow);
+    font-size:15px;
+}
+
+.page-header {
+    border-bottom:1px solid var(--border);
+    padding-bottom:22px;
+    margin-bottom:28px;
+}
+
+.lecture-label {
+    color:var(--primary);
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:1.4px;
+}
+
+.page h1 {
+    font-size:30px;
+    line-height:1.3;
+    margin:10px 0;
+}
+
+.page-description {
+    color:var(--muted);
+    font-size:14px;
+}
+
+.page h2 {
+    font-size:21px;
+    margin:28px 0 12px;
+    color:#1d2d4a;
+}
+
+.page h3 {
+    font-size:16px;
+    margin:20px 0 8px;
+}
+
+.page p {
+    margin:10px 0;
+}
+
+.page ul,
+.page ol {
+    padding-left:25px;
+    margin:10px 0;
+}
+
+.page li {
+    margin:7px 0;
+}
+
+.page strong {
+    color:#1d2d4a;
+}
+
+.info-box,
+.success-box,
+.warning-box {
+    padding:16px 18px;
+    margin:18px 0;
+    border-radius:9px;
+}
+
+.info-box {
+    background:#edf3ff;
+    border-left:4px solid var(--primary);
+}
+
+.success-box {
+    background:#eaf8f1;
+    border-left:4px solid var(--success);
+}
+
+.warning-box {
+    background:#fff7e8;
+    border-left:4px solid var(--warning);
+}
+
+.box-title {
+    font-weight:800;
+    margin-bottom:5px;
+}
+
+.table-wrapper {
+    overflow-x:auto;
+    margin:18px 0;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    min-width:480px;
+}
+
+th {
+    background:#edf1fa;
+    color:#263a60;
+    font-weight:700;
+    text-align:left;
+}
+
+th,td {
+    border:1px solid var(--border);
+    padding:11px 13px;
+    vertical-align:top;
+}
+
+tr:nth-child(even) td {
+    background:#fafbfe;
+}
+
+code {
+    background:#edf0f6;
+    padding:2px 5px;
+    border-radius:4px;
+    font-size:12px;
+}
+
+pre {
+    background:var(--code-bg);
+    color:#e5edff;
+    padding:18px;
+    border-radius:9px;
+    overflow-x:auto;
+    margin:14px 0;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.navigation {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:18px;
+}
+
+.nav-button {
+    padding:11px 20px;
+    border:none;
+    border-radius:8px;
+    background:var(--primary);
+    color:white;
+    font-weight:700;
+}
+
+.nav-button:disabled {
+    opacity:.35;
+    cursor:not-allowed;
+}
+
+.footer {
+    text-align:center;
+    padding:25px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+body.dark {
+    --bg:#101522;
+    --surface:#1b2435;
+    --text:#e4eaf5;
+    --muted:#a1aec4;
+    --border:#354158;
+    --primary-light:#283a62;
+    --code-bg:#0b1020;
+}
+
+body.dark .page h2,
+body.dark .page h3,
+body.dark .page strong {
+    color:#dce6ff;
+}
+
+body.dark .toolbar-button {
+    background:#253149;
+    color:white;
+    border-color:#46516a;
+}
+
+body.dark .sidebar-info {
+    background:#222e43;
+}
+
+body.dark th {
+    background:#293750;
+    color:#e2eaff;
+}
+
+body.dark td {
+    background:#1b2435;
+}
+
+body.dark tr:nth-child(even) td {
+    background:#222e43;
+}
+
+body.dark .info-box {
+    background:#243553;
+}
+
+body.dark .success-box {
+    background:#203b35;
+}
+
+body.dark .warning-box {
+    background:#423522;
+}
+
+@media(max-width:850px) {
+    .layout {
+        grid-template-columns:1fr;
+        padding:12px;
+    }
+
+    .sidebar {
+        position:static;
+    }
+
+    .page {
+        padding:24px 18px;
+    }
+
+    .page h1 {
+        font-size:24px;
+    }
+}
+
+@media(max-width:500px) {
+    .header {
+        padding:14px;
+    }
+
+    .header-actions {
+        width:100%;
+    }
+
+    .reader-toolbar {
+        align-items:flex-start;
+    }
+
+    .page {
+        min-height:500px;
+    }
+}
+
+@media print {
+    .header-actions,
+    .sidebar,
+    .reader-toolbar,
+    .navigation,
+    .progress-container,
+    .footer {
+        display:none !important;
+    }
+
+    .layout {
+        display:block;
+        padding:0;
+    }
+
+    .page {
+        box-shadow:none;
+        border:none;
+    }
 }
 </style>
 </head>
+ <body>
 
-<body>
+<div class="app">
 
-<header class="topbar">
- <div class="brand">
-  <div class="brand-icon">✦</div>
-  <div class="brand-name">
-   GATE MASTERY
-   <small>THE DIGITAL LEARNING LIBRARY</small>
-  </div>
- </div>
- <div class="top-actions">
-  <button class="btn desktop-only" onclick="showBookmarks()">☆ Saved pages</button>
-  <button class="btn" onclick="toggleTOC()">☰ Contents</button>
- </div>
+<!-- HEADER -->
+<header class="header">
+
+    <div>
+        <div class="brand">GATE <span>CS/IT</span> NOTES</div>
+        <div class="header-subtitle">
+            Computer Science and Information Technology
+        </div>
+    </div>
+
+    <div class="header-actions">
+        <button onclick="toggleDarkMode()">🌙 Reader Mode</button>
+        <button onclick="bookmarkPage()">🔖 Bookmark</button>
+        <button onclick="window.print()">🖨 Print</button>
+    </div>
+
 </header>
 
-<div class="progress-area">
- <div class="progress-bar" id="progress"></div>
+<!-- READING PROGRESS -->
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
 </div>
 
-<div class="hero-strip">
- <span><strong>Computer Science</strong> / Database Management Systems</span>
- <span>Volume 01 · Lecture 01</span>
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h3>📚 Lecture Contents</h3>
+
+        <div class="sidebar-label">DBMS Lecture 01</div>
+
+        <ul class="toc" id="toc"></ul>
+
+        <div class="sidebar-info">
+            <strong>Subject:</strong> Database Management Systems
+            <br>
+            <strong>Level:</strong> Beginner to GATE
+            <br>
+            <strong>Lecture:</strong> 01
+        </div>
+
+    </aside>
+
+    <!-- READER -->
+    <main class="reader">
+
+        <!-- TOOLBAR -->
+        <div class="reader-toolbar">
+
+            <div class="toolbar-group">
+
+                <button class="toolbar-button"
+                        onclick="changeFont(-1)">
+                    A−
+                </button>
+
+                <button class="toolbar-button"
+                        onclick="changeFont(1)">
+                    A+
+                </button>
+
+            </div>
+
+            <div class="page-indicator" id="pageIndicator">
+                Page 1
+            </div>
+
+            <div class="toolbar-group">
+
+                <button class="toolbar-button"
+                        onclick="goToPage(0)">
+                    First
+                </button>
+
+                <button class="toolbar-button"
+                        onclick="goToPage(pages.length - 1)">
+                    Last
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- PAGE CONTENT -->
+        <article class="page" id="pageContent">
+
+            <!-- LECTURE TITLE -->
+            <div class="page-header">
+
+                <div class="lecture-label">
+                    GATE CS/IT • DATABASE MANAGEMENT SYSTEMS
+                </div>
+
+                <h1>
+                    Introduction to DBMS & Relational Model
+                </h1>
+
+                <p class="page-description">
+                    Lecture 01 — Fundamentals, File Systems,
+                    Database Architecture and Relational Concepts.
+                </p>
+
+            </div>
+
+            <!-- SECTION 1 -->
+            <section id="section1">
+
+                <h2>1. DBMS Syllabus Overview</h2>
+
+                <p>
+                    Database Management Systems (DBMS) is an important
+                    subject in the GATE Computer Science and Information
+                    Technology syllabus.
+                </p>
+
+                <p>
+                    It deals with storing, organizing, retrieving and
+                    managing data efficiently.
+                </p>
+
+                <h3>Important Topics</h3>
+
+                <ul>
+                    <li>Introduction to DBMS and database concepts</li>
+                    <li>File System vs Database Management System</li>
+                    <li>Database architecture and data independence</li>
+                    <li>Relational data model</li>
+                    <li>Relational algebra and relational calculus</li>
+                    <li>SQL queries and database languages</li>
+                    <li>Keys and integrity constraints</li>
+                    <li>Functional dependencies</li>
+                    <li>Normalization and database design</li>
+                    <li>Transactions and ACID properties</li>
+                    <li>Concurrency control and serializability</li>
+                    <li>Database recovery and indexing</li>
+                </ul>
+
+                <div class="info-box">
+
+                    <div class="box-title">
+                        GATE Preparation Tip
+                    </div>
+
+                    Focus on understanding concepts first.
+                    Relational algebra, SQL, normalization,
+                    transactions and indexing are important
+                    areas for problem-solving practice.
+
+                </div>
+
+            </section>
+
+            <!-- SECTION 2 -->
+            <section id="section2">
+
+                <h2>2. What is Data?</h2>
+
+                <p>
+                    <strong>Data</strong> refers to raw facts and
+                    figures that have not yet been processed into
+                    meaningful information.
+                </p>
+
+                <h3>Examples of Data</h3>
+
+                <ul>
+                    <li>Student name: Ravi</li>
+                    <li>Roll number: 101</li>
+                    <li>Marks: 85</li>
+                    <li>Age: 21</li>
+                </ul>
+
+                <h3>What is Information?</h3>
+
+                <p>
+                    Information is processed and organized data
+                    that has meaning and is useful for decision-making.
+                </p>
+
+                <div class="success-box">
+
+                    <div class="box-title">
+                        Example
+                    </div>
+
+                    <p>
+                        Raw data: 85, 90, 75, 80
+                    </p>
+
+                    <p>
+                        Information: The average marks are 82.5.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- SECTION 3 -->
+            <section id="section3">
+
+                <h2>3. What is a Database?</h2>
+
+                <p>
+                    A <strong>database</strong> is an organized
+                    collection of logically related data that
+                    can be easily accessed, managed and updated.
+                </p>
+
+                <h3>Real-World Examples</h3>
+
+                <ul>
+
+                    <li>
+                        <strong>Banking:</strong>
+                        Customer accounts and transactions.
+                    </li>
+
+                    <li>
+                        <strong>Education:</strong>
+                        Student records and examination marks.
+                    </li>
+
+                    <li>
+                        <strong>Railways:</strong>
+                        Train schedules and ticket reservations.
+                    </li>
+
+                    <li>
+                        <strong>Hospitals:</strong>
+                        Patient records and appointments.
+                    </li>
+
+                    <li>
+                        <strong>E-commerce:</strong>
+                        Products, orders and customer details.
+                    </li>
+
+                </ul>
+
+                <div class="info-box">
+
+                    <div class="box-title">
+                        Remember
+                    </div>
+
+                    A database stores related data in an organized
+                    manner. A DBMS provides facilities to manage
+                    that database.
+
+                </div>
+
+            </section>
+
+            <!-- SECTION 4 -->
+            <section id="section4">
+
+                <h2>4. What is DBMS?</h2>
+
+                <p>
+                    A <strong>Database Management System (DBMS)</strong>
+                    is software that allows users to define, create,
+                    store, retrieve, update and manage databases
+                    efficiently.
+                </p>
+
+                <h3>Examples of DBMS Software</h3>
+
+                <ul>
+                    <li>MySQL</li>
+                    <li>Oracle Database</li>
+                    <li>PostgreSQL</li>
+                    <li>Microsoft SQL Server</li>
+                    <li>SQLite</li>
+                    <li>MongoDB</li>
+                </ul>
+
+                <h3>Main Functions of DBMS</h3>
+
+                <ol>
+                    <li>Data storage and retrieval.</li>
+                    <li>Data insertion, deletion and modification.</li>
+                    <li>Data security and authorization.</li>
+                    <li>Data integrity maintenance.</li>
+                    <li>Concurrency control.</li>
+                    <li>Backup and recovery.</li>
+                    <li>Data independence.</li>
+                </ol>
+
+                <div class="info-box">
+
+                    <div class="box-title">
+                        Important Definition
+                    </div>
+
+                    DBMS acts as an interface between the database
+                    and its users or application programs.
+
+                </div>
+
+            </section>
+         <!-- SECTION 5: FILE SYSTEM VS DBMS -->
+<section class="content-section" id="section5">
+    <h2>5. File System vs DBMS</h2>
+
+    <p>
+        Before DBMS became widely used, organizations stored their data
+        using traditional file-processing systems. In this approach,
+        data was maintained in separate files using application programs.
+    </p>
+
+    <h3>5.1 File Processing System</h3>
+    <p>
+        A file system stores data in individual files. Each application
+        manages its own files and operations.
+    </p>
+
+    <h3>5.2 Limitations of File Systems</h3>
+
+    <div class="info-box">
+        <strong>Important for GATE:</strong>
+        Understand the following limitations and how DBMS addresses them.
+    </div>
+
+    <ul>
+        <li>
+            <strong>Data Redundancy:</strong>
+            The same data may be stored in multiple files, resulting
+            in unnecessary duplication.
+        </li>
+        <li>
+            <strong>Data Inconsistency:</strong>
+            Different copies of the same data may contain different values.
+        </li>
+        <li>
+            <strong>Data Isolation:</strong>
+            Data is scattered across different files and formats,
+            making it difficult to access together.
+        </li>
+        <li>
+            <strong>Difficulty in Data Access:</strong>
+            New application requirements may require writing new programs.
+        </li>
+        <li>
+            <strong>Integrity Problems:</strong>
+            Maintaining data accuracy and constraints becomes difficult.
+        </li>
+        <li>
+            <strong>Atomicity Problems:</strong>
+            A transaction may partially execute when a failure occurs.
+        </li>
+        <li>
+            <strong>Concurrent Access Problems:</strong>
+            Multiple users accessing the same data may cause conflicts.
+        </li>
+        <li>
+            <strong>Security Problems:</strong>
+            Controlling access to individual data items becomes difficult.
+        </li>
+    </ul>
+
+    <h3>5.3 Advantages of DBMS over File System</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>File System</th>
+                <th>DBMS</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>More data redundancy</td>
+                <td>Redundancy can be controlled</td>
+            </tr>
+            <tr>
+                <td>Possible data inconsistency</td>
+                <td>Better consistency management</td>
+            </tr>
+            <tr>
+                <td>Limited data sharing</td>
+                <td>Supports data sharing</td>
+            </tr>
+            <tr>
+                <td>Application-dependent access</td>
+                <td>Flexible data access using queries</td>
+            </tr>
+            <tr>
+                <td>Limited integrity enforcement</td>
+                <td>Supports integrity constraints</td>
+            </tr>
+            <tr>
+                <td>Limited concurrency control</td>
+                <td>Provides concurrency control</td>
+            </tr>
+            <tr>
+                <td>Security is difficult to manage</td>
+                <td>Provides access control mechanisms</td>
+            </tr>
+            <tr>
+                <td>Backup and recovery are difficult</td>
+                <td>Provides backup and recovery facilities</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>5.4 Example</h3>
+
+    <p>
+        Consider a college that stores student information separately
+        in the examination, library and fee departments.
+    </p>
+
+    <p>
+        If a student's phone number changes, it must be updated in
+        multiple files. If one department does not update its file,
+        inconsistent information may exist.
+    </p>
+
+    <p>
+        A DBMS can maintain shared student information in a centralized
+        database and provide controlled access to different departments.
+    </p>
+
+    <div class="note-box">
+        <strong>GATE Point:</strong>
+        Data redundancy can lead to data inconsistency. DBMS helps
+        control these problems through centralized data management.
+    </div>
+</section>
+
+
+<!-- SECTION 6: METADATA AND DATA INDEPENDENCE -->
+<section class="content-section" id="section6">
+    <h2>6. Metadata and Data Independence</h2>
+
+    <h3>6.1 What is Metadata?</h3>
+
+    <p>
+        Metadata means data about data. It describes the structure,
+        properties and organization of the actual data stored in a database.
+    </p>
+
+    <p><strong>Example:</strong></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Attribute</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Table Name</td>
+                <td>STUDENT</td>
+            </tr>
+            <tr>
+                <td>Column Name</td>
+                <td>Roll_No</td>
+            </tr>
+            <tr>
+                <td>Data Type</td>
+                <td>INTEGER</td>
+            </tr>
+            <tr>
+                <td>Constraint</td>
+                <td>PRIMARY KEY</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>
+        The actual student records are data, whereas information describing
+        the table, its columns, data types and constraints is metadata.
+    </p>
+
+    <h3>6.2 Data Independence</h3>
+
+    <p>
+        Data independence is the ability to change the schema at one
+        level of a database system without requiring changes at the
+        next higher level.
+    </p>
+
+    <p>
+        Data independence is an important feature of the three-schema
+        architecture.
+    </p>
+
+    <h3>6.3 Types of Data Independence</h3>
+
+    <h4>A. Physical Data Independence</h4>
+
+    <p>
+        Physical data independence is the ability to modify the
+        internal schema without changing the conceptual schema.
+    </p>
+
+    <p><strong>Examples:</strong></p>
+
+    <ul>
+        <li>Changing the file organization.</li>
+        <li>Changing the storage device.</li>
+        <li>Creating or deleting indexes.</li>
+        <li>Changing physical storage structures.</li>
+    </ul>
+
+    <div class="example-box">
+        <strong>Example:</strong>
+        Suppose student records are initially stored using one file
+        organization. Later, the database administrator changes the
+        storage organization to improve performance.
+
+        The logical structure of the STUDENT table does not need to change.
+        This is physical data independence.
+    </div>
+
+    <h4>B. Logical Data Independence</h4>
+
+    <p>
+        Logical data independence is the ability to modify the
+        conceptual schema without changing external views or
+        application programs.
+    </p>
+
+    <p><strong>Examples:</strong></p>
+
+    <ul>
+        <li>Adding a new attribute to a relation.</li>
+        <li>Adding a new relation to the database.</li>
+        <li>Modifying the conceptual database structure.</li>
+    </ul>
+
+    <div class="example-box">
+        <strong>Example:</strong>
+        Consider a STUDENT table containing Roll_No, Name and Age.
+        A new attribute Email is added to the table.
+
+        Existing user views that do not require Email can continue
+        working without modification, provided the changes are
+        properly isolated.
+    </div>
+
+    <h3>6.4 Physical vs Logical Data Independence</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Physical Data Independence</th>
+                <th>Logical Data Independence</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Changes in internal schema</td>
+                <td>Changes in conceptual schema</td>
+            </tr>
+            <tr>
+                <td>Conceptual schema remains unchanged</td>
+                <td>External views remain unchanged</td>
+            </tr>
+            <tr>
+                <td>Related to physical storage</td>
+                <td>Related to logical structure</td>
+            </tr>
+            <tr>
+                <td>Generally easier to achieve</td>
+                <td>Generally harder to achieve</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note-box">
+        <strong>Important GATE Point:</strong>
+        Logical data independence is generally harder to achieve than
+        physical data independence.
+    </div>
+
+    <h3>6.5 Quick Memory Trick</h3>
+
+    <ul>
+        <li><strong>Physical:</strong> How and where data is stored.</li>
+        <li><strong>Logical:</strong> What data is stored and how it is organized.</li>
+    </ul>
+</section>
+         <!-- SECTION 7: THREE-SCHEMA ARCHITECTURE -->
+<section class="content-section" id="section7">
+    <h2>7. Three-Schema Architecture</h2>
+
+    <p>
+        The three-schema architecture is used in DBMS to separate
+        the user's view of the database from its logical structure
+        and physical storage.
+    </p>
+
+    <p>
+        It is also known as the three-level architecture or
+        ANSI/SPARC architecture.
+    </p>
+
+    <h3>7.1 Three Levels of Database Architecture</h3>
+
+    <div class="diagram">
+        <div class="diagram-box">
+            <strong>External Level</strong>
+            <p>User views</p>
+        </div>
+
+        <div class="diagram-arrow">↓</div>
+
+        <div class="diagram-box">
+            <strong>Conceptual Level</strong>
+            <p>Logical database structure</p>
+        </div>
+
+        <div class="diagram-arrow">↓</div>
+
+        <div class="diagram-box">
+            <strong>Internal Level</strong>
+            <p>Physical storage structure</p>
+        </div>
+    </div>
+
+    <h3>7.2 External Level (View Level)</h3>
+
+    <p>
+        The external level is the highest level of database
+        abstraction. It describes how individual users view
+        the database.
+    </p>
+
+    <ul>
+        <li>Different users can have different views.</li>
+        <li>Users see only the data relevant to them.</li>
+        <li>Unnecessary details can be hidden.</li>
+        <li>It helps provide security and simplicity.</li>
+    </ul>
+
+    <p><strong>Example:</strong></p>
+
+    <p>
+        In a college database:
+    </p>
+
+    <ul>
+        <li>Students can view their marks and personal details.</li>
+        <li>Teachers can view student marks and attendance.</li>
+        <li>Accounts staff can view fee information.</li>
+    </ul>
+
+    <p>
+        All users may access the same database but have different
+        external views.
+    </p>
+
+    <h3>7.3 Conceptual Level (Logical Level)</h3>
+
+    <p>
+        The conceptual level describes the complete logical
+        structure of the entire database.
+    </p>
+
+    <ul>
+        <li>Defines entities and attributes.</li>
+        <li>Defines relationships between entities.</li>
+        <li>Defines constraints.</li>
+        <li>Describes the overall database structure.</li>
+        <li>Does not describe physical storage details.</li>
+    </ul>
+
+    <p>
+        It provides a unified logical view of the database.
+    </p>
+
+    <h3>7.4 Internal Level (Physical Level)</h3>
+
+    <p>
+        The internal level is the lowest level of database
+        abstraction. It describes how data is physically stored.
+    </p>
+
+    <ul>
+        <li>File organization.</li>
+        <li>Storage allocation.</li>
+        <li>Index structures.</li>
+        <li>Record placement.</li>
+        <li>Access paths.</li>
+    </ul>
+
+    <p>
+        It focuses on the efficient storage and retrieval
+        of database records.
+    </p>
+
+    <h3>7.5 Comparison of Three Levels</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Level</th>
+                <th>Description</th>
+                <th>Focus</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>External</td>
+                <td>Individual user views</td>
+                <td>What users see</td>
+            </tr>
+            <tr>
+                <td>Conceptual</td>
+                <td>Complete logical structure</td>
+                <td>What data is stored</td>
+            </tr>
+            <tr>
+                <td>Internal</td>
+                <td>Physical storage structure</td>
+                <td>How data is stored</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>7.6 Schema and Instance</h3>
+
+    <p>
+        A schema is the overall design or structure of a database.
+        It describes how the database is organized.
+    </p>
+
+    <p>
+        An instance is the actual data stored in the database
+        at a particular moment.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Schema</th>
+                <th>Instance</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Database design</td>
+                <td>Actual database contents</td>
+            </tr>
+            <tr>
+                <td>Changes rarely</td>
+                <td>Changes frequently</td>
+            </tr>
+            <tr>
+                <td>Also called intension</td>
+                <td>Also called extension</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>7.7 Mapping Between Levels</h3>
+
+    <p>
+        Mapping describes how one schema level corresponds
+        to another schema level.
+    </p>
+
+    <ul>
+        <li>
+            <strong>External-Conceptual Mapping:</strong>
+            Connects external views with the conceptual schema.
+        </li>
+        <li>
+            <strong>Conceptual-Internal Mapping:</strong>
+            Connects the conceptual schema with the internal schema.
+        </li>
+    </ul>
+
+    <div class="note-box">
+        <strong>GATE Revision:</strong>
+        External = View level,
+        Conceptual = Logical level,
+        Internal = Physical level.
+    </div>
+</section>
+
+
+<!-- SECTION 8: INDEXING AND ACCESS COST -->
+<section class="content-section" id="section8">
+    <h2>8. Indexing and Data Access Cost</h2>
+
+    <h3>8.1 What is Indexing?</h3>
+
+    <p>
+        An index is a data structure that helps the DBMS locate
+        records quickly without searching every record in a table.
+    </p>
+
+    <p>
+        It is similar to the index at the end of a textbook.
+        Instead of reading every page, we use the index to find
+        the required topic.
+    </p>
+
+    <h3>8.2 Example of Indexing</h3>
+
+    <p>
+        Consider a STUDENT table containing thousands of records.
+        If we need to find a student using Roll_No, the DBMS
+        may have to examine many records without an appropriate index.
+    </p>
+
+    <p>
+        An index on Roll_No can help locate the required record
+        more efficiently.
+    </p>
+
+    <div class="example-box">
+        <strong>Example:</strong>
+
+        <pre>
+STUDENT TABLE
+
+Roll_No    Name
+101        Ravi
+102        Priya
+103        Arjun
+104        Sneha
+
+
+INDEX ON Roll_No
+
+101  → Record 1
+102  → Record 2
+103  → Record 3
+104  → Record 4
+        </pre>
+    </div>
+
+    <h3>8.3 Advantages of Indexing</h3>
+
+    <ul>
+        <li>Improves data retrieval speed.</li>
+        <li>Reduces the number of records that must be examined.</li>
+        <li>Can improve search and query performance.</li>
+        <li>Can help in ordering and accessing records.</li>
+    </ul>
+
+    <h3>8.4 Disadvantages of Indexing</h3>
+
+    <ul>
+        <li>Requires additional storage space.</li>
+        <li>Indexes must be updated when data changes.</li>
+        <li>Insert, update and delete operations may become more expensive.</li>
+        <li>Too many indexes can increase maintenance overhead.</li>
+    </ul>
+
+    <h3>8.5 Access Cost</h3>
+
+    <p>
+        Access cost refers to the resources required to retrieve
+        or modify data in a database.
+    </p>
+
+    <p>
+        Common factors affecting database access cost include:
+    </p>
+
+    <ul>
+        <li>Number of disk I/O operations.</li>
+        <li>Number of records examined.</li>
+        <li>Index availability and structure.</li>
+        <li>Disk access time.</li>
+        <li>Memory availability.</li>
+        <li>Query complexity.</li>
+    </ul>
+
+    <h3>8.6 Sequential Search vs Indexed Search</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Sequential Search</th>
+                <th>Indexed Search</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>May examine records one by one</td>
+                <td>Uses an index to locate records</td>
+            </tr>
+            <tr>
+                <td>Can be slow for large tables</td>
+                <td>Can be faster for suitable queries</td>
+            </tr>
+            <tr>
+                <td>Does not require an index</td>
+                <td>Requires additional index storage</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note-box">
+        <strong>Important:</strong>
+        Indexing generally improves retrieval performance, but it
+        introduces storage and maintenance overhead. An index does
+        not guarantee that every query will become faster.
+    </div>
+
+    <h3>8.7 Quick Revision</h3>
+
+    <ul>
+        <li>Index = Faster record lookup.</li>
+        <li>Index requires additional storage.</li>
+        <li>Indexes need maintenance during data modification.</li>
+        <li>Disk I/O is an important factor in database performance.</li>
+    </ul>
+</section>
+         <!-- SECTION 9: TRANSACTION MANAGEMENT AND CONCURRENCY -->
+<section class="content-section" id="section9">
+    <h2>9. Transaction Management and Concurrency Control</h2>
+
+    <h3>9.1 What is a Transaction?</h3>
+
+    <p>
+        A transaction is a logical unit of work performed on a database.
+        It may contain one or more database operations such as INSERT,
+        UPDATE, DELETE and SELECT.
+    </p>
+
+    <p>
+        A transaction should be completed successfully as a whole.
+        If an error occurs, the DBMS must handle the transaction
+        appropriately.
+    </p>
+
+    <h3>9.2 Example of a Transaction</h3>
+
+    <p>
+        Consider transferring ₹1,000 from Account A to Account B.
+    </p>
+
+    <ol>
+        <li>Deduct ₹1,000 from Account A.</li>
+        <li>Add ₹1,000 to Account B.</li>
+    </ol>
+
+    <p>
+        Both operations must be completed successfully. If money is
+        deducted from Account A but not credited to Account B, the
+        transaction is incomplete.
+    </p>
+
+    <div class="example-box">
+        <strong>Transaction Example:</strong>
+        <pre>
+BEGIN TRANSACTION;
+
+UPDATE Account
+SET Balance = Balance - 1000
+WHERE Account_No = 'A';
+
+UPDATE Account
+SET Balance = Balance + 1000
+WHERE Account_No = 'B';
+
+COMMIT;
+        </pre>
+        The example illustrates a transfer transaction. Actual
+        applications should also validate balances and handle errors.
+    </div>
+
+    <h3>9.3 ACID Properties</h3>
+
+    <p>
+        ACID properties ensure reliable transaction processing.
+        This is one of the most important DBMS topics for GATE CS.
+    </p>
+
+    <h4>A. Atomicity</h4>
+
+    <p>
+        Atomicity means all operations of a transaction are performed
+        completely or none of them are performed.
+    </p>
+
+    <p>
+        It follows the principle of all or nothing.
+    </p>
+
+    <h4>B. Consistency</h4>
+
+    <p>
+        Consistency ensures that a transaction takes the database
+        from one valid state to another valid state while preserving
+        defined integrity constraints.
+    </p>
+
+    <h4>C. Isolation</h4>
+
+    <p>
+        Isolation ensures that concurrent transactions do not
+        interfere with each other in a way that violates the
+        required correctness of execution.
+    </p>
+
+    <h4>D. Durability</h4>
+
+    <p>
+        Durability ensures that once a transaction is committed,
+        its changes persist even if a system failure occurs.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Property</th>
+                <th>Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Atomicity</td>
+                <td>All or nothing</td>
+            </tr>
+            <tr>
+                <td>Consistency</td>
+                <td>Maintains valid database states</td>
+            </tr>
+            <tr>
+                <td>Isolation</td>
+                <td>Controls interference between transactions</td>
+            </tr>
+            <tr>
+                <td>Durability</td>
+                <td>Committed changes are permanent</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>9.4 COMMIT and ROLLBACK</h3>
+
+    <p><strong>COMMIT:</strong> Makes the transaction's changes permanent.</p>
+
+    <p><strong>ROLLBACK:</strong> Cancels uncommitted changes and restores
+       the database to the appropriate previous state.</p>
+
+    <pre>
+BEGIN TRANSACTION;
+
+UPDATE Student
+SET Marks = 90
+WHERE Roll_No = 101;
+
+COMMIT;
+    </pre>
+
+    <h3>9.5 What is Concurrency?</h3>
+
+    <p>
+        Concurrency means multiple transactions execute during
+        overlapping periods of time.
+    </p>
+
+    <p>
+        A DBMS allows multiple users to access a database at the
+        same time. This improves resource utilization and system
+        throughput.
+    </p>
+
+    <h3>9.6 Problems Without Proper Concurrency Control</h3>
+
+    <ul>
+        <li>
+            <strong>Lost Update:</strong>
+            One transaction's update overwrites another transaction's update.
+        </li>
+        <li>
+            <strong>Dirty Read:</strong>
+            A transaction reads data written by another transaction
+            that has not yet committed.
+        </li>
+        <li>
+            <strong>Unrepeatable Read:</strong>
+            A transaction reads the same row twice and obtains
+            different values because another transaction modified it.
+        </li>
+        <li>
+            <strong>Incorrect Summary:</strong>
+            An aggregate calculation may observe inconsistent
+            values while another transaction is updating records.
+        </li>
+    </ul>
+
+    <h3>9.7 Concurrency Control Techniques</h3>
+
+    <ul>
+        <li>Lock-based protocols.</li>
+        <li>Timestamp-based protocols.</li>
+        <li>Validation-based protocols.</li>
+        <li>Multiversion Concurrency Control (MVCC).</li>
+    </ul>
+
+    <div class="note-box">
+        <strong>GATE Point:</strong>
+        ACID properties are fundamental to transaction management.
+        Isolation is particularly important when multiple transactions
+        execute concurrently.
+    </div>
+</section>
+
+
+<!-- SECTION 10: DATABASE VIEWS AND SECURITY -->
+<section class="content-section" id="section10">
+    <h2>10. Database Views and Security</h2>
+
+    <h3>10.1 What is a View?</h3>
+
+    <p>
+        A view is a virtual table defined using a query.
+        It presents selected data from one or more underlying tables.
+    </p>
+
+    <p>
+        A view generally stores its definition rather than maintaining
+        a separate copy of the underlying data.
+    </p>
+
+    <h3>10.2 Example of a View</h3>
+
+    <p>
+        Consider a STUDENT table containing the following columns:
+    </p>
+
+    <pre>
+STUDENT
+------------------------------
+Roll_No | Name | Age | Marks
+------------------------------
+101     | Ravi | 21  | 85
+102     | Priya| 22  | 90
+103     | Arjun| 20  | 78
+    </pre>
+
+    <p>
+        Suppose a user should only see student names and marks.
+        A view can provide that restricted representation.
+    </p>
+
+    <pre>
+CREATE VIEW Student_Marks AS
+SELECT Name, Marks
+FROM STUDENT;
+    </pre>
+
+    <p>
+        To retrieve data from the view:
+    </p>
+
+    <pre>
+SELECT * FROM Student_Marks;
+    </pre>
+
+    <h3>10.3 Advantages of Views</h3>
+
+    <ul>
+        <li>Provides simplified data access.</li>
+        <li>Can hide unnecessary columns.</li>
+        <li>Can restrict the rows visible to users.</li>
+        <li>Supports logical data independence in suitable cases.</li>
+        <li>Helps implement controlled data access.</li>
+    </ul>
+
+    <h3>10.4 Types of Views</h3>
+
+    <p><strong>Simple View:</strong></p>
+
+    <p>
+        A simple view is generally based on a single table and
+        does not use complex operations such as aggregation.
+    </p>
+
+    <p><strong>Complex View:</strong></p>
+
+    <p>
+        A complex view may involve multiple tables, joins,
+        aggregate functions or grouping operations.
+    </p>
+
+    <h3>10.5 Database Security</h3>
+
+    <p>
+        Database security refers to protecting database information
+        from unauthorized access, modification, disclosure or destruction.
+    </p>
+
+    <h3>10.6 Security Mechanisms</h3>
+
+    <ul>
+        <li>
+            <strong>Authentication:</strong>
+            Verifies the identity of a user.
+        </li>
+        <li>
+            <strong>Authorization:</strong>
+            Determines what operations a user is permitted to perform.
+        </li>
+        <li>
+            <strong>Access Control:</strong>
+            Restricts access to database resources.
+        </li>
+        <li>
+            <strong>Encryption:</strong>
+            Protects data by converting it into an unreadable form
+            without the appropriate key.
+        </li>
+        <li>
+            <strong>Auditing:</strong>
+            Maintains records of database activities.
+        </li>
+        <li>
+            <strong>Backup and Recovery:</strong>
+            Helps restore data after failures or accidental loss.
+        </li>
+    </ul>
+
+    <h3>10.7 GRANT and REVOKE</h3>
+
+    <p>
+        SQL provides GRANT and REVOKE commands to manage privileges.
+    </p>
+
+    <p><strong>GRANT:</strong> Gives permissions to a user.</p>
+
+    <pre>
+GRANT SELECT
+ON STUDENT
+TO user1;
+    </pre>
+
+    <p><strong>REVOKE:</strong> Removes previously granted permissions.</p>
+
+    <pre>
+REVOKE SELECT
+ON STUDENT
+FROM user1;
+    </pre>
+
+    <h3>10.8 View vs Table</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Table</th>
+                <th>View</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Stores database records</td>
+                <td>Provides a virtual representation</td>
+            </tr>
+            <tr>
+                <td>Has its own stored data</td>
+                <td>Usually derives data from underlying tables</td>
+            </tr>
+            <tr>
+                <td>Defined using a table definition</td>
+                <td>Defined using a query</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note-box">
+        <strong>GATE Revision:</strong>
+        A view is a virtual table. Views can help simplify queries
+        and restrict the data exposed to users.
+    </div>
+</section>
+         <!-- SECTION 11: RELATIONAL DATA MODEL -->
+<section class="content-section" id="section11">
+    <h2>11. Relational Data Model</h2>
+
+    <h3>11.1 Introduction</h3>
+
+    <p>
+        The relational data model was proposed by E. F. Codd in 1970.
+        It represents data in the form of relations, commonly displayed
+        as tables consisting of rows and columns.
+    </p>
+
+    <p>
+        It is one of the most widely used database models.
+        Examples of relational DBMS include MySQL, PostgreSQL,
+        Oracle Database and Microsoft SQL Server.
+    </p>
+
+    <h3>11.2 Example of a Relation</h3>
+
+    <p>Consider the following STUDENT relation:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Roll_No</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Department</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>101</td>
+                <td>Ravi</td>
+                <td>21</td>
+                <td>CSE</td>
+            </tr>
+            <tr>
+                <td>102</td>
+                <td>Priya</td>
+                <td>22</td>
+                <td>ECE</td>
+            </tr>
+            <tr>
+                <td>103</td>
+                <td>Arjun</td>
+                <td>20</td>
+                <td>CSE</td>
+            </tr>
+            <tr>
+                <td>104</td>
+                <td>Sneha</td>
+                <td>21</td>
+                <td>IT</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>11.3 Basic Terminology</h3>
+
+    <h4>1. Relation</h4>
+    <p>
+        A relation is a table containing rows and columns.
+        In the relational model, a relation is mathematically
+        represented as a set of tuples.
+    </p>
+
+    <h4>2. Tuple</h4>
+    <p>
+        A tuple is a row in a relation. It represents one record.
+    </p>
+
+    <p>Example: (101, Ravi, 21, CSE)</p>
+
+    <h4>3. Attribute</h4>
+    <p>
+        An attribute is a column in a relation. It represents
+        a property of an entity.
+    </p>
+
+    <p>Examples: Roll_No, Name, Age and Department.</p>
+
+    <h4>4. Domain</h4>
+    <p>
+        A domain is the set of permitted values for an attribute.
+    </p>
+
+    <p>
+        Example: The Age attribute may have a domain of positive
+        integer values within a specified range.
+    </p>
+
+    <h4>5. Degree</h4>
+    <p>
+        Degree is the total number of attributes or columns
+        in a relation.
+    </p>
+
+    <p>
+        The STUDENT relation above has four attributes.
+        Therefore, its degree is 4.
+    </p>
+
+    <h4>6. Cardinality</h4>
+    <p>
+        Cardinality is the total number of tuples or rows
+        in a relation at a particular time.
+    </p>
+
+    <p>
+        The STUDENT relation above contains four tuples.
+        Therefore, its cardinality is 4.
+    </p>
+
+    <h4>7. NULL Value</h4>
+    <p>
+        NULL represents a missing, unknown or inapplicable value.
+        It is different from zero and an empty string.
+    </p>
+
+    <h3>11.4 Degree vs Cardinality</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Degree</th>
+                <th>Cardinality</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Number of columns</td>
+                <td>Number of rows</td>
+            </tr>
+            <tr>
+                <td>Number of attributes</td>
+                <td>Number of tuples</td>
+            </tr>
+            <tr>
+                <td>Describes relation structure</td>
+                <td>Describes number of records</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note-box">
+        <strong>GATE Memory Trick:</strong>
+        Degree = Columns.
+        Cardinality = Rows.
+    </div>
+
+    <h3>11.5 Keys in Relational Model</h3>
+
+    <p>
+        Keys are attributes or combinations of attributes used
+        to identify tuples and establish relationships between relations.
+    </p>
+
+    <h4>1. Super Key</h4>
+    <p>
+        A super key is a set of one or more attributes that
+        uniquely identifies every tuple in a relation.
+    </p>
+
+    <h4>2. Candidate Key</h4>
+    <p>
+        A candidate key is a minimal super key. No proper subset
+        of a candidate key can uniquely identify every tuple.
+    </p>
+
+    <h4>3. Primary Key</h4>
+    <p>
+        A primary key is the candidate key selected to uniquely
+        identify tuples in a relation.
+    </p>
+
+    <h4>4. Alternate Key</h4>
+    <p>
+        Candidate keys that are not selected as the primary key
+        are called alternate keys.
+    </p>
+
+    <h4>5. Foreign Key</h4>
+    <p>
+        A foreign key is an attribute or set of attributes in
+        one relation that references a candidate key, commonly
+        the primary key, of another relation.
+    </p>
+
+    <h3>11.6 Example of Primary Key and Foreign Key</h3>
+
+    <p><strong>STUDENT Table</strong></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student_ID</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>101</td>
+                <td>Ravi</td>
+            </tr>
+            <tr>
+                <td>102</td>
+                <td>Priya</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><strong>MARKS Table</strong></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Mark_ID</th>
+                <th>Student_ID</th>
+                <th>Marks</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>101</td>
+                <td>85</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>102</td>
+                <td>90</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <ul>
+        <li>STUDENT.Student_ID is the primary key.</li>
+        <li>MARKS.Mark_ID is the primary key.</li>
+        <li>MARKS.Student_ID is a foreign key referencing STUDENT.</li>
+    </ul>
+
+    <h3>11.7 Key Comparison</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Key</th>
+                <th>Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Super Key</td>
+                <td>Uniquely identifies tuples; may contain extra attributes.</td>
+            </tr>
+            <tr>
+                <td>Candidate Key</td>
+                <td>Minimal super key.</td>
+            </tr>
+            <tr>
+                <td>Primary Key</td>
+                <td>Selected candidate key.</td>
+            </tr>
+            <tr>
+                <td>Alternate Key</td>
+                <td>Candidate key not selected as primary.</td>
+            </tr>
+            <tr>
+                <td>Foreign Key</td>
+                <td>References a key in another or the same relation.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+<!-- SECTION 12: PROPERTIES OF RELATIONS -->
+<section class="content-section" id="section12">
+    <h2>12. Properties of Relations</h2>
+
+    <h3>12.1 Important Properties</h3>
+
+    <p>
+        In the classical relational model, a relation follows
+        certain mathematical properties.
+    </p>
+
+    <ol>
+        <li>
+            <strong>Unique Relation Names:</strong>
+            Each relation in a relational schema has a distinct name.
+        </li>
+        <li>
+            <strong>Unique Attribute Names:</strong>
+            Attribute names within a relation are distinct.
+        </li>
+        <li>
+            <strong>Atomic Values:</strong>
+            Each cell contains a single value from its attribute's domain.
+        </li>
+        <li>
+            <strong>No Duplicate Tuples:</strong>
+            A mathematical relation is a set of tuples, so duplicate
+            tuples are not allowed.
+        </li>
+        <li>
+            <strong>Order of Tuples:</strong>
+            The order of rows is not significant.
+        </li>
+        <li>
+            <strong>Order of Attributes:</strong>
+            The order of columns is not significant in the mathematical
+            definition of a relation.
+        </li>
+        <li>
+            <strong>Same Number of Attributes:</strong>
+            Every tuple in a relation has the same set of attributes.
+        </li>
+    </ol>
+
+    <h3>12.2 Atomicity of Values</h3>
+
+    <p>
+        Each attribute value should be atomic with respect to
+        the chosen relational model.
+    </p>
+
+    <div class="example-box">
+        <strong>Non-atomic example:</strong>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student_ID</th>
+                    <th>Phone_Numbers</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>101</td>
+                    <td>9876543210, 9123456780</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            If the Phone_Numbers attribute stores multiple values
+            in one cell, it violates the atomic-value requirement
+            of the classical relational model.
+        </p>
+    </div>
+
+    <div class="example-box">
+        <strong>Atomic representation:</strong>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student_ID</th>
+                    <th>Phone_Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>101</td>
+                    <td>9876543210</td>
+                </tr>
+                <tr>
+                    <td>101</td>
+                    <td>9123456780</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            Another normalized design may store phone numbers
+            in a separate relation.
+        </p>
+    </div>
+
+    <h3>12.3 Relation vs Table</h3>
+
+    <p>
+        A relation is a mathematical concept based on set theory.
+        A SQL table is a database structure that represents
+        relational data.
+    </p>
+
+    <p>
+        Classical relations do not contain duplicate tuples.
+        SQL tables can contain duplicate rows unless constraints
+        or query operations prevent them.
+    </p>
+
+    <h3>12.4 Quick Revision Table</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Concept</th>
+                <th>Remember</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Relation</td>
+                <td>Table</td>
+            </tr>
+            <tr>
+                <td>Tuple</td>
+                <td>Row</td>
+            </tr>
+            <tr>
+                <td>Attribute</td>
+                <td>Column</td>
+            </tr>
+            <tr>
+                <td>Domain</td>
+                <td>Permitted values</td>
+            </tr>
+            <tr>
+                <td>Degree</td>
+                <td>Number of columns</td>
+            </tr>
+            <tr>
+                <td>Cardinality</td>
+                <td>Number of rows</td>
+            </tr>
+            <tr>
+                <td>Primary Key</td>
+                <td>Uniquely identifies a tuple</td>
+            </tr>
+            <tr>
+                <td>Foreign Key</td>
+                <td>References a key in another relation</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note-box">
+        <strong>GATE Focus:</strong>
+        Degree, cardinality, candidate keys, super keys,
+        primary keys, foreign keys and properties of relations
+        are important concepts to understand before studying
+        relational algebra and normalization.
+    </div>
+</section>
+  <!-- SECTION 13: SELF-ASSESSMENT -->
+<section class="content-section" id="section13">
+    <h2>13. Self-Assessment – DBMS Lecture 01</h2>
+
+    <p>
+        Test your understanding of the topics covered in this lecture.
+        Try answering each question before checking the answer.
+    </p>
+
+    <div class="question">
+        <h3>Question 1</h3>
+        <p>What is the full form of DBMS?</p>
+        <ol type="A">
+            <li>Database Management System</li>
+            <li>Data Backup Management System</li>
+            <li>Database Monitoring Software</li>
+            <li>Data Memory System</li>
+        </ol>
+        <details>
+            <summary>Show Answer and Explanation</summary>
+            <p><strong>Correct Answer: A</strong></p>
+            <p>
+                DBMS stands for Database Management System.
+                It is software used to create, store, retrieve,
+                update and manage databases.
+            </p>
+        </details>
+    </div>
+
+    <div class="question">
+        <h3>Question 2</h3>
+        <p>Metadata means:</p>
+        <ol type="A">
+            <li>Data stored in memory</li>
+            <li>Data about data</li>
+            <li>Duplicate data</li>
+            <li>Encrypted data</li>
+        </ol>
+        <details>
+            <summary>Show Answer and Explanation</summary>
+            <p><strong>Correct Answer: B</strong></p>
+            <p>
+                Metadata describes the structure and properties
+                of data, such as table names, column names,
+                data types and constraints.
+            </p>
+        </details>
+    </div>
+
+    <div class="question">
+        <h3>Question 3</h3>
+        <p>Which type of data independence is generally harder to achieve?</p>
+        <ol type="A">
+            <li>Physical data independence</li>
+            <li>Logical data independence</li>
+            <li>Both are equally easy</li>
+            <li>Neither exists in DBMS</li>
+        </ol>
+        <details>
+            <summary>Show Answer and Explanation</summary>
+            <p><strong>Correct Answer: B</strong></p>
+            <p>
+                Logical data independence is generally harder
+                because changes to the conceptual schema must
+                not affect external views or application programs.
+            </p>
+        </details>
+    </div>
+
+    <div class="question">
+        <h3>Question 4</h3>
+        <p>Which is the highest level in the three-schema architecture?</p>
+        <ol type="A">
+            <li>Internal level</li>
+            <li>Conceptual level</li>
+            <li>External level</li>
+            <li>Physical level</li>
+        </ol>
+        <details>
+            <summary>Show Answer and Explanation</summary>
+            <p><strong>Correct Answer: C</strong></p>
+            <p>
+                The external level is the highest level.
+                It represents individual user views of the database.
+            </p>
+        </details>
+    </div>
+
+    <div class="question">
+        <h3>Question 5</h3>
+        <p>Which ACID property means all or nothing?</p>
+        <ol type="A">
+            <li>Consistency</li>
+            <li>Atomicity</li>
+            <li>Isolation</li>
+            <li>Durability</li>
+        </ol>
+        <details>
+            <summary>Show Answer and Explanation</summary>
+            <p><strong>Correct Answer: B</strong></p>
+            <p>
+                Atomicity ensures that all operations of a
+                transaction are completed or none are applied.
+            </p>
+        </details>
+    </div>
+
+    <div class="question">
+        <h3>Question 6</h3>
+        <p>In a relational database, a tuple represents:</p>
+        <ol type="A">
+            <li>A column</li>
+            <li>A row</li>
+            <li>A database</li>
+            <li>A data type</li>
+        </ol>
+        <details>
+            <summary>Show Answer and Explanation</summary>
+            <p><strong>Correct Answer: B</strong></p>
+            <p>
+                A tuple represents a row or record in a relation.
+            </p>
+        </details>
+    </div>
+
+    <div class="question">
+        <h3>Question 7</h3>
+        <p>Degree of a relation refers to:</p>
+        <ol type="A">
+            <li>Number of rows</li>
+            <li>Number of columns</li>
+            <li>Number of databases</li>
+            <li>Number of primary keys</li>
+        </ol>
+        <details>
+            <summary>Show Answer and Explanation</summary>
+            <p><strong>Correct Answer: B</strong></p>
+            <p>
+                Degree is the number of attributes or columns
+                in a relation.
+            </p>
+        </details>
+    </div>
+
+    <div class="question">
+        <h3>Question 8</h3>
+        <p>Cardinality of a relation refers to:</p>
+        <ol type="A">
+            <li>Number of attributes</li>
+            <li>Number of rows</li>
+            <li>Number of constraints</li>
+            <li>Number of indexes</li>
+        </ol>
+        <details>
+            <summary>Show Answer and Explanation</summary>
+            <p><strong>Correct Answer: B</strong></p>
+            <p>
+                Cardinality is the number of tuples or rows
+                in a relation at a particular time.
+            </p>
+        </details>
+    </div>
+
+    <div class="question">
+        <h3>Question 9</h3>
+        <p>Which key is a minimal super key?</p>
+        <ol type="A">
+            <li>Foreign key</li>
+            <li>Candidate key</li>
+            <li>Alternate key</li>
+            <li>Composite attribute</li>
+        </ol>
+        <details>
+            <summary>Show Answer and Explanation</summary>
+            <p><strong>Correct Answer: B</strong></p>
+            <p>
+                A candidate key is a super key with no
+                unnecessary attributes.
+            </p>
+        </details>
+    </div>
+
+    <div class="question">
+        <h3>Question 10</h3>
+        <p>Which SQL command removes previously granted privileges?</p>
+        <ol type="A">
+            <li>DELETE</li>
+            <li>DROP</li>
+            <li>REVOKE</li>
+            <li>REMOVE</li>
+        </ol>
+        <details>
+            <summary>Show Answer and Explanation</summary>
+            <p><strong>Correct Answer: C</strong></p>
+            <p>
+                REVOKE removes privileges previously granted
+                to a database user.
+            </p>
+        </details>
+    </div>
+</section>
+
+
+<!-- SECTION 14: FINAL REVISION -->
+<section class="content-section" id="section14">
+    <h2>14. Final Revision – Important DBMS Concepts</h2>
+
+    <h3>14.1 DBMS Fundamentals</h3>
+
+    <ul>
+        <li>DBMS stands for Database Management System.</li>
+        <li>A database is an organized collection of related data.</li>
+        <li>Metadata means data about data.</li>
+        <li>DBMS helps manage, retrieve and update data.</li>
+        <li>Data redundancy means unnecessary data duplication.</li>
+        <li>Data inconsistency means conflicting data values.</li>
+    </ul>
+
+    <h3>14.2 Data Independence</h3>
+
+    <ul>
+        <li>Physical independence: Internal schema changes.</li>
+        <li>Logical independence: Conceptual schema changes.</li>
+        <li>Logical independence is generally harder to achieve.</li>
+    </ul>
+
+    <h3>14.3 Three-Schema Architecture</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Level</th>
+                <th>Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>External</td>
+                <td>User view</td>
+            </tr>
+            <tr>
+                <td>Conceptual</td>
+                <td>Logical structure</td>
+            </tr>
+            <tr>
+                <td>Internal</td>
+                <td>Physical storage</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>14.4 Transaction Management</h3>
+
+    <ul>
+        <li>Atomicity: All or nothing.</li>
+        <li>Consistency: Maintains valid database states.</li>
+        <li>Isolation: Controls concurrent transaction interference.</li>
+        <li>Durability: Committed changes persist.</li>
+        <li>COMMIT: Makes changes permanent.</li>
+        <li>ROLLBACK: Cancels uncommitted changes.</li>
+    </ul>
+
+    <h3>14.5 Relational Model</h3>
+
+    <ul>
+        <li>Relation = Table.</li>
+        <li>Tuple = Row.</li>
+        <li>Attribute = Column.</li>
+        <li>Domain = Permitted values.</li>
+        <li>Degree = Number of columns.</li>
+        <li>Cardinality = Number of rows.</li>
+        <li>Candidate key = Minimal super key.</li>
+        <li>Primary key = Selected candidate key.</li>
+        <li>Foreign key = References a key in another relation.</li>
+    </ul>
+
+    <h3>14.6 Important Topics to Practise for GATE</h3>
+
+    <ol>
+        <li>DBMS advantages and file system limitations.</li>
+        <li>Metadata and data independence.</li>
+        <li>Three-schema architecture and mappings.</li>
+        <li>Transactions and ACID properties.</li>
+        <li>Concurrency problems.</li>
+        <li>Database views and security.</li>
+        <li>Relational model terminology.</li>
+        <li>Super keys and candidate keys.</li>
+        <li>Properties of relations.</li>
+    </ol>
+
+    <div class="success-box">
+        <h3>Lecture 01 Completed!</h3>
+        <p>
+            You have completed the introductory DBMS revision notes.
+            Revise the definitions, comparisons and examples before
+            moving to the next lecture.
+        </p>
+    </div>
+
+    <p class="center-text">
+        <strong>Consistency in preparation leads to confidence in the exam.</strong>
+    </p>
+</section>
+
+</article>
+
+<!-- BOTTOM PAGE NAVIGATION -->
+<div class="bottom-navigation">
+    <button id="previousButton" onclick="previousPage()">
+        ← Previous
+    </button>
+
+    <span id="bottomPageIndicator">Section 1</span>
+
+    <button id="nextButton" onclick="nextPage()">
+        Next →
+    </button>
 </div>
 
-<nav class="reading-toolbar">
- <button class="btn icon" title="Decrease font" onclick="changeFont(-1)">A−</button>
- <button class="btn icon" title="Increase font" onclick="changeFont(1)">A+</button>
- <button class="btn icon" title="Toggle reading mode" onclick="toggleTheme()">◐</button>
- <button class="btn icon" title="Bookmark this page" onclick="bookmark()">☆</button>
- <button class="btn" onclick="previous()">← Previous</button>
- <span class="page-count">
-  <input id="pageInput" type="number" min="1" value="1">
-  / <span id="total"></span>
- </span>
- <button class="btn gold" onclick="go()">Go</button>
- <button class="btn gold" onclick="next()">Next →</button>
-</nav>
-
-<main class="book-stage">
- <div class="book" id="book"></div>
 </main>
-
-<div class="bottom-info">
- <span>Use ← → arrow keys to turn pages</span>
- <span>Swipe left or right on mobile</span>
- <span id="savedStatus">Your reading progress is saved automatically</span>
 </div>
 
-<aside class="toc" id="toc">
- <h2>Book Contents</h2>
- <p>Choose a section to jump directly to that page.</p>
- <div id="tocList"></div>
- <button class="btn" onclick="toggleTOC()" style="margin-top:20px">Close contents ×</button>
-</aside>
-
-<div class="overlay" id="overlay" onclick="toggleTOC()"></div>
-<div class="toast" id="toast"></div>
+<footer class="footer">
+    <p>DBMS Lecture 01 | GATE CS/IT Revision Notes</p>
+    <p>Learn • Practise • Revise • Repeat</p>
+</footer>
 
 <script>
-// ====================================================
-// DBMS LECTURE 01 - CONTENT
-// ====================================================
+ // ========================================
+// DBMS LECTURE 01 - MAIN JAVASCRIPT
+// ========================================
 
-const pages = [
 
-{
- cover:true,
- title:"DBMS",
- subtitle:"LECTURE 01",
- description:"Introduction to DBMS & Relational Model",
- tag:"GATE CS / IT"
-},
+// 1. GET ALL CONTENT SECTIONS
+const pages = Array.from(
+    document.querySelectorAll("#pageContent > section")
+);
 
-{
- title:"Lesson Roadmap",
- body:`
- <div class="section-label">Lecture 01 · Overview</div>
- <h1>Welcome to DBMS</h1>
- <p>This lesson introduces the fundamental concepts of Database Management Systems and the Relational Model.</p>
- <h2>What You Will Learn</h2>
- <ol class="steps">
- <li>DBMS syllabus and expected weightage</li>
- <li>Database and DBMS fundamentals</li>
- <li>Flat File System vs DBMS</li>
- <li>Data independence and metadata</li>
- <li>Access cost and indexing</li>
- <li>Concurrency control and granularity</li>
- <li>Security and database views</li>
- <li>Relational Model and E. F. Codd</li>
- <li>Relation schema and instance</li>
- <li>Degree, cardinality, attributes and tuples</li>
- <li>GATE-level self-check questions</li>
- </ol>
- <div class="callout"><b>Learning objective:</b> Understand DBMS fundamentals and solve conceptual GATE CS questions.</div>`
-},
+let currentPage = 0;
+let currentFontSize = 15;
 
-{
- title:"DBMS Syllabus & Weightage",
- body:`
- <div class="section-label">01 · GATE CS / IT</div>
- <h1>DBMS Syllabus Overview</h1>
- <p>Database Management Systems is an important subject in GATE Computer Science.</p>
- <div class="formula">Expected Weightage: ~8–10 Marks</div>
- <h2>Core Units</h2>
- <ol>
- <li><b>Relational Model & Normal Forms</b><p>Relations, keys, functional dependencies and normalization.</p></li>
- <li><b>Queries</b><p>Relational Algebra, SQL and Relational Calculus.</p></li>
- <li><b>E-R Model</b><p>Entities, attributes, relationships and ER diagrams.</p></li>
- <li><b>Indexing</b><p>Index structures and access methods.</p></li>
- <li><b>Transactions & Concurrency</b><p>Transaction processing, serializability and concurrency control.</p></li>
- </ol>
- <div class="callout">Preparation tip: Focus on concepts, numerical problems and SQL practice.</div>`
-},
 
-{
- title:"Database & DBMS Basics",
- body:`
- <div class="section-label">02 · Fundamentals</div>
- <h1>What is a Database?</h1>
- <p>A database is an organized collection of related data that can be accessed, managed and updated.</p>
- <div class="example">
- <div class="example-title">Example · Student Database</div>
- <table>
- <tr><th>SID</th><th>Name</th><th>Age</th></tr>
- <tr><td>101</td><td>Ravi</td><td>21</td></tr>
- <tr><td>102</td><td>Priya</td><td>22</td></tr>
- <tr><td>103</td><td>Arun</td><td>20</td></tr>
- </table>
- </div>
- <h2>What is DBMS?</h2>
- <p>DBMS stands for Database Management System.</p>
- <p>It is software that acts as an interface between users or applications and the database stored on secondary storage.</p>
- <h3>Main Functions</h3>
- <ul>
- <li>Store and retrieve data.</li>
- <li>Insert, update and delete records.</li>
- <li>Control data access.</li>
- <li>Manage concurrent transactions.</li>
- <li>Maintain data consistency.</li>
- </ul>
- <div class="callout"><b>Remember:</b> Database = Collection of related data. DBMS = Software used to manage that data.</div>`
-},
+// 2. GET HTML ELEMENTS
+const pageIndicator =
+    document.getElementById("pageIndicator");
 
-{
- title:"Flat File System vs DBMS",
- body:`
- <div class="section-label">03 · Comparison</div>
- <h1>Flat File System vs DBMS</h1>
- <p>A Flat File System stores data in ordinary files, whereas a DBMS provides structured data management.</p>
- <table>
- <tr><th>Dimension</th><th>Flat File System</th><th>DBMS</th></tr>
- <tr><td>Organization</td><td>Files</td><td>Structured relations</td></tr>
- <tr><td>Access</td><td>Application logic</td><td>SQL queries</td></tr>
- <tr><td>Scale</td><td>Simple workloads</td><td>Large databases</td></tr>
- <tr><td>Security</td><td>Limited file-level control</td><td>Access control</td></tr>
- <tr><td>Concurrency</td><td>Limited coordination</td><td>Concurrency control</td></tr>
- <tr><td>Indexing</td><td>Application-managed</td><td>Built-in index support</td></tr>
- <tr><td>Redundancy</td><td>Can be high</td><td>Can be controlled</td></tr>
- </table>
- <div class="callout"><b>GATE point:</b> DBMS provides systematic data management, indexing, concurrency control and security mechanisms.</div>
- <p>Note: Flat files are not inherently limited to KB or MB sizes. Their suitability depends on the application and implementation.</p>`
-},
+const bottomPageIndicator =
+    document.getElementById("bottomPageIndicator");
 
-{
- title:"Data Independence & Metadata",
- body:`
- <div class="section-label">04 · Important concepts</div>
- <h1>Data Independence</h1>
- <p>Data independence means the ability to change the schema at one level of a database system without requiring changes at the next higher level.</p>
- <h2>Conceptual Information</h2>
- <p>Describes what data is stored and the relationships among the data.</p>
- <h2>Physical Information</h2>
- <p>Describes how the data is actually stored, including storage structures and file organization.</p>
- <div class="formula">Conceptual = What is stored?</div>
- <div class="formula">Physical = How is it stored?</div>
- <h2>Metadata</h2>
- <p>Metadata means data about data.</p>
- <p>It describes database structures, such as table definitions, columns, data types, constraints and storage-related information.</p>
- <div class="callout"><b>GATE point:</b> Users generally interact with logical database structures without needing to know low-level storage details.</div>`
-},
+const progressBar =
+    document.getElementById("progressBar");
 
-{
- title:"Access Cost & Indexing",
- body:`
- <div class="section-label">05 · Storage concepts</div>
- <h1>Access Cost</h1>
- <p>Access cost can be measured by the number of disk blocks transferred from secondary storage to main memory.</p>
- <h2>Worst-case Full Scan</h2>
- <p>If a file contains N blocks, scanning the entire file may require transferring all N blocks.</p>
- <div class="formula">Full Scan Cost = N Block Transfers</div>
- <h2>Indexing</h2>
- <p>An index is an auxiliary data structure that helps locate records without scanning the entire data file.</p>
- <div class="example">
- <div class="example-title">Simple Example</div>
- <p>Suppose a student table contains 10,000 records.</p>
- <p>Without an index, a search may require examining many records.</p>
- <p>With a suitable index, the DBMS can locate the required record more efficiently.</p>
- </div>
- <h3>Why not OS-level indexing?</h3>
- <p>The operating system manages files and storage blocks. It generally does not understand database-level entities, attributes and record semantics.</p>
- <div class="callout">An index can reduce I/O cost, but its effectiveness depends on the index structure, query and data distribution.</div>`
-},
+const toc =
+    document.getElementById("toc");
 
-{
- title:"Concurrency Control",
- body:`
- <div class="section-label">06 · Multi-user database</div>
- <h1>Concurrency Control</h1>
- <p>Concurrency means multiple users or transactions accessing a database at the same time.</p>
- <h2>Degree of 
+const previousButton =
+    document.getElementById("previousButton");
+
+const nextButton =
+    document.getElementById("nextButton");
+
+const pageContent =
+    document.getElementById("pageContent");
+
+
+// 3. CREATE TABLE OF CONTENTS
+function createTableOfContents() {
+
+    if (!toc) return;
+
+    toc.innerHTML = "";
+
+    pages.forEach((page, index) => {
+
+        const heading = page.querySelector("h2");
+
+        const title = heading
+            ? heading.textContent
+            : "Section " + (index + 1);
+
+        const button = document.createElement("button");
+
+        button.className = "toc-button";
+
+        button.textContent = title;
+
+        button.type = "button";
+
+        button.addEventListener("click", function () {
+
+            goToPage(index);
+
+        });
+
+        toc.appendChild(button);
+
+    });
+
+}
+
+
+// 4. UPDATE PAGE INFORMATION
+function updatePageInformation() {
+
+    const totalPages = pages.length;
+
+    if (totalPages === 0) return;
+
+    const currentText =
+        "Section " + (currentPage + 1) +
+        " of " + totalPages;
+
+    if (pageIndicator) {
+        pageIndicator.textContent = currentText;
+    }
+
+    if (bottomPageIndicator) {
+        bottomPageIndicator.textContent = currentText;
+    }
+
+    // Update progress bar
+    const progress =
+        ((currentPage + 1) / totalPages) * 100;
+
+    if (progressBar) {
+        progressBar.style.width = progress + "%";
+    }
+
+    // Update previous button
+    if (previousButton) {
+        previousButton.disabled = currentPage === 0;
+    }
+
+    // Update next button
+    if (nextButton) {
+        nextButton.disabled =
+            currentPage === totalPages - 1;
+    }
+
+    // Update top navigation buttons
+    const topPrevious =
+        document.getElementById("topPreviousButton");
+
+    const topNext =
+        document.getElementById("topNextButton");
+
+    if (topPrevious) {
+        topPrevious.disabled = currentPage === 0;
+    }
+
+    if (topNext) {
+        topNext.disabled =
+            currentPage === totalPages - 1;
+    }
+
+    // Highlight current TOC item
+    const tocButtons =
+        document.querySelectorAll(".toc-button");
+
+    tocButtons.forEach((button, index) => {
+
+        button.classList.toggle(
+            "active",
+            index === currentPage
+        );
+
+    });
+
+}
+
+
+// 5. GO TO SPECIFIC SECTION
+function goToPage(index) {
+
+    if (pages.length === 0) return;
+
+    currentPage = Math.max(
+        0,
+        Math.min(index, pages.length - 1)
+    );
+
+    pages[currentPage].scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    updatePageInformation();
+
+}
+
+
+// 6. NEXT SECTION
+function nextPage() {
+
+    if (currentPage < pages.length - 1) {
+
+        goToPage(currentPage + 1);
+
+    }
+
+}
+
+
+// 7. PREVIOUS SECTION
+function previousPage() {
+
+    if (currentPage > 0) {
+
+        goToPage(currentPage - 1);
+
+    }
+
+}
+
+
+// 8. FIRST SECTION
+function firstPage() {
+
+    goToPage(0);
+
+}
+
+
+// 9. LAST SECTION
+function lastPage() {
+
+    goToPage(pages.length - 1);
+
+}
+
+
+// 10. DARK MODE
+function toggleDarkMode() {
+
+    document.body.classList.toggle("dark");
+
+    const enabled =
+        document.body.classList.contains("dark");
+
+    localStorage.setItem(
+        "dbmsDarkMode",
+        enabled ? "enabled" : "disabled"
+    );
+
+}
+
+
+// RESTORE DARK MODE
+function restoreDarkMode() {
+
+    const savedMode =
+        localStorage.getItem("dbmsDarkMode");
+
+    if (savedMode === "enabled") {
+
+        document.body.classList.add("dark");
+
+    }
+
+}
+
+
+// 11. FONT SIZE CONTROL
+function changeFont(amount) {
+
+    currentFontSize += amount;
+
+    currentFontSize = Math.max(
+        12,
+        Math.min(currentFontSize, 24)
+    );
+
+    if (pageContent) {
+
+        pageContent.style.fontSize =
+            currentFontSize + "px";
+
+    }
+
+}
+
+
+// 12. BOOKMARK CURRENT SECTION
+function bookmarkPage() {
+
+    localStorage.setItem(
+        "dbmsLecture01Bookmark",
+        currentPage.toString()
+    );
+
+    alert(
+        "Bookmark saved for Section " +
+        (currentPage + 1)
+    );
+
+}
+
+
+// 13. OPEN SAVED BOOKMARK
+function openBookmark() {
+
+    const savedBookmark =
+        localStorage.getItem(
+            "dbmsLecture01Bookmark"
+        );
+
+    if (savedBookmark === null) {
+
+        alert("No bookmark has been saved yet.");
+
+        return;
+
+    }
+
+    const index = Number(savedBookmark);
+
+    if (
+        Number.isInteger(index) &&
+        index >= 0 &&
+        index < pages.length
+    ) {
+
+        goToPage(index);
+
+    } else {
+
+        alert("Saved bookmark is invalid.");
+
+    }
+
+}
+
+
+// 14. SCROLL TRACKING
+let scrollTimer = null;
+
+window.addEventListener("scroll", function () {
+
+    if (scrollTimer !== null) {
+
+        clearTimeout(scrollTimer);
+
+    }
+
+    scrollTimer = setTimeout(function () {
+
+        let visiblePage = 0;
+
+        const threshold = 180;
+
+        pages.forEach((page, index) => {
+
+            const position =
+                page.getBoundingClientRect().top;
+
+            if (position <= threshold) {
+
+                visiblePage = index;
+
+            }
+
+        });
+
+        currentPage = visiblePage;
+
+        updatePageInformation();
+
+    }, 100);
+
+});
+
+
+// 15. KEYBOARD NAVIGATION
+document.addEventListener("keydown", function (event) {
+
+    const activeElement =
+        document.activeElement;
+
+    const tagName =
+        activeElement.tagName.toLowerCase();
+
+    if (
+        tagName === "input" ||
+        tagName === "textarea" ||
+        tagName === "select"
+    ) {
+
+        return;
+
+    }
+
+    if (event.key === "ArrowRight") {
+
+        nextPage();
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        previousPage();
+
+    }
+
+});
+
+
+// 16. MOBILE SWIPE NAVIGATION
+let touchStartX = 0;
+let touchEndX = 0;
+
+if (pageContent) {
+
+    pageContent.addEventListener("touchstart", function (event) {
+
+        touchStartX =
+            event.changedTouches[0].screenX;
+
+    }, { passive: true });
+
+    pageContent.addEventListener("touchend", function (event) {
+
+        touchEndX =
+            event.changedTouches[0].screenX;
+
+        const difference =
+            touchEndX - touchStartX;
+
+        if (Math.abs(difference) < 100) return;
+
+        if (difference < 0) {
+
+            nextPage();
+
+        } else {
+
+            previousPage();
+
+        }
+
+    }, { passive: true });
+
+}
+
+
+// 17. PRINT NOTES
+function printNotes() {
+
+    window.print();
+
+}
+
+
+// 18. RESTORE SAVED SETTINGS
+function restoreSettings() {
+
+    restoreDarkMode();
+
+}
+
+
+// 19. INITIALIZE APPLICATION
+function initializeApp() {
+
+    createTableOfContents();
+
+    restoreSettings();
+
+    updatePageInformation();
+
+}
+
+
+// RUN APPLICATION
+document.addEventListener(
+    "DOMContentLoaded",
+    initializeApp
+);
+
+
+// INITIALIZE IMMEDIATELY
+if (document.readyState !== "loading") {
+
+    initializeApp();
+
+}
+
+
+// ========================================
+// END OF DBMS LECTURE 01 JAVASCRIPT
+// ========================================
+</script>
+
+</body>
+</html>
+ 
+         
+         
+         
